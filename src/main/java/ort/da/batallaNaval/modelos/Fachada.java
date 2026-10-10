@@ -1,0 +1,63 @@
+package ort.da.batallaNaval.modelos;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Fachada {
+    private static Fachada instancia = null;
+    private SistemaBatallas sb = null;
+
+    // SINGLETON
+    public static Fachada getInstancia() {
+        if (instancia == null) {
+            instancia = new Fachada();
+        }
+        return instancia;
+    }
+
+    //el constructor tiene que ser privado para que no se pueda instanciar desde afuera
+    private Fachada(){
+       sb = new SistemaBatallas();
+    }
+
+    public int hashCode() {
+        return sb.hashCode();
+    }
+
+    public void agregarTipoDeBarco(TipoDeBarco tipo) {
+        sb.agregarTipoDeBarco(tipo);
+    }
+
+    public void agregarTactica(Tactica tactica) {
+        sb.agregarTactica(tactica);
+    }
+
+    public void agregarBatalla(Batalla batalla) {
+        sb.agregarBatalla(batalla);
+    }
+
+    public List<Batalla> getBatallas() {
+        return sb.getBatallas();
+    }
+
+    public List<TipoDeBarco> getTiposDeBarco() {
+        return sb.getTiposDeBarco();
+    }
+
+    public List<Tactica> getTacticas() {
+        return sb.getTacticas();
+    }
+
+    public boolean equals(Object obj) {
+        return sb.equals(obj);
+    }
+
+    public String toString() {
+        return sb.toString();
+    }
+
+   
+
+    
+}
+
