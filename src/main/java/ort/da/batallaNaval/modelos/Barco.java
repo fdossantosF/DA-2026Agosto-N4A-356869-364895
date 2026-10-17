@@ -10,6 +10,7 @@ public class Barco {
 
     private TipoDeBarco tipo;
     private List<Celda> celdas = new ArrayList<>();
+    private boolean hundido = false;
 
     public Barco(TipoDeBarco tipo) {
         this.tipo = tipo;
@@ -34,9 +35,18 @@ public class Barco {
         return sanas;
     }
 
-    /** Un barco posicionado está hundido cuando no le quedan partes sanas (p. 4). */
-    public boolean estaHundido() {
-        return estaPosicionado() && getPartesSanas() == 0;
+    /**
+     * Experto: el barco se entera de que le dispararon a una de sus celdas y él mismo
+     * actualiza si quedó hundido (sin partes sanas, p. 4). Nadie de afuera lo setea.
+     */
+    public void recibirDisparo() {
+        if (getPartesSanas() == 0) {
+            hundido = true;
+        }
+    }
+
+    public boolean isHundido() {
+        return hundido;
     }
 
     public void agregarCelda(Celda celda) {

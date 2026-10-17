@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Fachada {
     private static Fachada instancia = null;
-    private SistemaBatallas sb = null;
+    private SistemaBatallas sb = new SistemaBatallas();
 
     // SINGLETON
     public static Fachada getInstancia() {
@@ -54,6 +54,10 @@ public class Fachada {
 
     public String toString() {
         return sb.toString();
+    }
+
+    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica) {
+        return sb.crearBatalla(lugar, filas, columnas, tactica);
     }
 
    

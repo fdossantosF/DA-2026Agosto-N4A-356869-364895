@@ -3,7 +3,7 @@ package ort.da.batallaNaval.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
-/** La flota de un jugador. Modelo conceptual: compuesta por 1..* Barcos. */
+/** La flota de la batalla (Batalla 1 — 1 Flota). Modelo conceptual: compuesta por 1..* Barcos. */
 public class Flota {
 
     private List<Barco> barcos = new ArrayList<>();
@@ -15,7 +15,7 @@ public class Flota {
     /** La flota está hundida cuando todos sus barcos lo están (p. 4, "Fin de la batalla"). */
     public boolean estaHundida() {
         for (Barco barco : barcos) {
-            if (!barco.estaHundido()) {
+            if (!barco.isHundido()) {
                 return false;
             }
         }

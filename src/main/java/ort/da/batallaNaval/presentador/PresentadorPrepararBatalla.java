@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ort.da.batallaNaval.modelos.Fachada;
 import ort.da.batallaNaval.modelos.Batalla;
+import ort.da.batallaNaval.modelos.Tactica;
 import ort.da.batallaNaval.dtos.tacticaDto;
 import ort.da.batallaNaval.dtos.tipoDeBarcoDto;
 
@@ -25,12 +26,12 @@ public class PresentadorPrepararBatalla {
         return Commands.create(tacticas(), tipoDeBarcos());
     }
 
+    // String lugar, int filas, int columnas, Tactica tactica
     @PostMapping("/prepararNuevaBatalla")
-    public Commands prepararNuevaBatalla(@RequestParam String nombreBatalla, @RequestParam String tactica,
-            @RequestParam int celdasHorizontales, @RequestParam int celdasVerticales,
-            @RequestParam ArrayList<String> tiposDeBarco) {
-            
-            Tactica tacticaSelecc = f.getTactica(tactica);
+    public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas, 
+        @RequestParam int columnas, @RequestParam String tactica) throws BatallaNavalException {
+           Batalla batalla = f.crearBatalla(lugar, filas, columnas, tactica);
+           return Commands.create(tacticas(), tipoDeBarcos());
     }
 
     private Command tacticas() {

@@ -1,25 +1,29 @@
 package ort.da.batallaNaval.modelos;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Ronda {
     private int numero;
-    private List<Disparo> disparos = new ArrayList<>();
+    private Disparo disparoHumano;
+    /** Puede quedar null: si el humano gana con su disparo, la máquina no llega a disparar. */
+    private Disparo disparoMaquina;
 
-    public Ronda(int numero) {
+    public Ronda(int numero, Disparo disparoHumano) {
         this.numero = numero;
+        this.disparoHumano = disparoHumano;
     }
 
-    public void agregarDisparo(Disparo disparo) {
-        disparos.add(disparo);
+    public void registrarDisparoMaquina(Disparo disparoMaquina) {
+        this.disparoMaquina = disparoMaquina;
     }
 
     public int getNumero() {
         return numero;
     }
 
-    public List<Disparo> getDisparos() {
-        return disparos;
+    public Disparo getDisparoHumano() {
+        return disparoHumano;
+    }
+
+    public Disparo getDisparoMaquina() {
+        return disparoMaquina;
     }
 }

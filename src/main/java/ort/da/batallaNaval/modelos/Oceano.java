@@ -48,6 +48,21 @@ public class Oceano {
         throw new BatallaNavalException("Posicionar barcos todavía no está implementado");
     }
 
+    /**
+     * Experto: el océano conoce todas sus celdas y cada celda sabe si tiene barco
+     * y si fue disparada. Si no queda ninguna parte de barco sin disparar, están todos hundidos.
+     */
+    public boolean todosLosBarcosHundidos() {
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                if (celdas[f][c].tieneBarco() && !celdas[f][c].fueDisparada()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public int getCantidadCeldas() {
         return filas * columnas;
     }

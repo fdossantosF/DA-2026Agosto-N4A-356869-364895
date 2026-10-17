@@ -13,7 +13,8 @@ public class Celda {
         this.columna = columna;
     }
 
-    public boolean estaOcupada() {
+    /** Experto: la celda conoce su barco (null si es agua). */
+    public boolean tieneBarco() {
         return barco != null;
     }
 
@@ -30,6 +31,9 @@ public class Celda {
             throw new BatallaNavalException("Esa celda ya fue disparada");
         }
         this.disparo = disparo;
+        if (tieneBarco()) {
+            barco.recibirDisparo();
+        }
     }
 
     public int getFila() {

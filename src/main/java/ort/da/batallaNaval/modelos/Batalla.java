@@ -2,22 +2,22 @@ package ort.da.batallaNaval.modelos;
 
 import java.util.ArrayList;
 import java.util.List;
-import ort.da.batallaNaval.enums.EstadoBatalla;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 
 public class Batalla {
 
     private String lugar;
-    private EstadoBatalla estado = EstadoBatalla.EN_PREPARACION;
-    private Humano humano;
-    private Maquina maquina;
+    private Estado estado = Estado.getEnPreparacion();
+    private JugadorHumano humano;
+    private JugadorMaquina maquina;
+    private Flota flota = new Flota();
     private List<Ronda> rondas = new ArrayList<>();
-
+//crearBatalla("Coral", 8, 8, 0, flota(0, 1, 0, 1, 0));
     public Batalla(String lugar, int filas, int columnas, Tactica tactica) {
         this.lugar = lugar;
-        this.humano = new Humano(filas, columnas);
-        this.maquina = new Maquina(filas, columnas, tactica);
+        this.humano = new JugadorHumano(filas, columnas);
+        this.maquina = new JugadorMaquina(filas, columnas, tactica);
     }
 
     /**
@@ -27,18 +27,25 @@ public class Batalla {
      * TODO: validar que la batalla esté EN_COMBATE antes de dejar disparar.
      */
     public Ronda jugarRonda(int fila, int columna) throws BatallaNavalException {
-        Ronda ronda = new Ronda(rondas.size() + 1);
-        ronda.agregarDisparo(humano.disparar(maquina, fila, columna));
+        Disparo disparoHumano = humano.disparar(maquina, fila, columna);
+        Ronda ronda = new Ronda(rondas.size() + 1, disparoHumano);
         rondas.add(ronda);
         if (maquina.estaDerrotado()) {
-            estado = EstadoBatalla.GANADA;
-            return ronda;
+            estado = Estado.getGanada();
+            return ronda;   // la máquina no llega a disparar: disparoMaquina queda null
         }
-        //ronda.agregarDisparo(maquina.dispararSegunTactica(humano));
+        //ronda.registrarDisparoMaquina(maquina.dispararSegunTactica(humano));
         if (humano.estaDerrotado()) {
-            estado = EstadoBatalla.PERDIDA;
+            estado = Estado.getPerdida();
         }
         return ronda;
+    }
+
+    /** Experto: la batalla es dueña de la flota, así que es quien le agrega los barcos. */
+    public void agregarBarcos(TipoDeBarco tipo, int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            flota.agregarBarco(new Barco(tipo));
+        }
     }
 
     /** Número de ronda que se muestra: empieza en 1 (CU03, p. 10). */
@@ -50,23 +57,38 @@ public class Batalla {
         return lugar;
     }
 
-    public EstadoBatalla getEstado() {
+    public Estado getEstado() {
         return estado;
     }
 
-    public void setEstado(EstadoBatalla estado) {
+    public void setEstado(Estado estado) {
         this.estado = estado;
     }
 
-    public Humano getHumano() {
+    public JugadorHumano getHumano() {
         return humano;
     }
 
-    public Maquina getMaquina() {
+    public JugadorMaquina getMaquina() {
         return maquina;
+    }
+
+    public Flota getFlota() {
+        return flota;
     }
 
     public List<Ronda> getRondas() {
         return rondas;
+    }
+
+    public void validar() throws BatallaNavalException {
+        if (lugar == null || lugar.isEmpty()) {
+            throw new BatallaNavalException("El lugar de la batalla no puede estar vacío");
+        }
+        
+        if (flota.getCantidadDeBarcos() == 0) {
+            throw new BatallaNavalException("La flota debe tener al menos un barco");
+        }
+       
     }
 }
