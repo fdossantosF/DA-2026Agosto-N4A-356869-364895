@@ -1,9 +1,10 @@
 package ort.da.batallaNaval.modelos;
-import lombok.Getter;   
+
+import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class JugadorHumano {
-   @Getter 
+    @Getter
     private Oceano oceano;
 
     public JugadorHumano(int filas, int columnas) {
@@ -20,7 +21,8 @@ public class JugadorHumano {
     }
 
     /**
-     * Un jugador pierde cuando todos sus barcos están hundidos (p. 4). Se le pregunta
+     * Un jugador pierde cuando todos sus barcos están hundidos (p. 4). Se le
+     * pregunta
      * a su propio océano, que conoce sus celdas.
      */
     public boolean estaDerrotado() {
@@ -29,5 +31,10 @@ public class JugadorHumano {
 
     public Oceano getOceano() {
         return oceano;
+    }
+
+    public void validarOceano(Flota flota) throws BatallaNavalException {
+        oceano.validarTamanio();
+        oceano.validarDensidad(flota);
     }
 }

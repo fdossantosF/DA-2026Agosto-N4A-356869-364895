@@ -1,6 +1,7 @@
 package ort.da.batallaNaval.presentador;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,6 +12,7 @@ import ort.da.batallaNaval.modelos.Batalla;
 import ort.da.batallaNaval.modelos.Tactica;
 import ort.da.batallaNaval.dtos.tacticaDto;
 import ort.da.batallaNaval.dtos.tipoDeBarcoDto;
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 //CU2
 @RestController
@@ -28,12 +30,17 @@ public class PresentadorPrepararBatalla {
 
     // String lugar, int filas, int columnas, Tactica tactica
     @PostMapping("/prepararNuevaBatalla")
-    public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas, 
-        @RequestParam int columnas, @RequestParam String tactica) throws BatallaNavalException {
-           Batalla batalla = f.crearBatalla(lugar, filas, columnas, tactica);
-           return Commands.create(tacticas(), tipoDeBarcos());
+    public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas,
+            @RequestParam int columnas, @RequestParam String tactica,
+            @RequestParam List<Integer> cantidades) throws BatallaNavalException {
+        batalla = f.crearBatalla(lugar, filas, columnas, tactica, cantidades);
+        //return new Command ("desplegarFlota", "desplegandoFlota.html");
     }
+    // return new Command("accesoPermitido","crearContacto.html");
 
+
+
+    // COMMANDS
     private Command tacticas() {
         return new Command("tacticas", tacticaDto.listaTacticasDtos(f.getTacticas()));
     }

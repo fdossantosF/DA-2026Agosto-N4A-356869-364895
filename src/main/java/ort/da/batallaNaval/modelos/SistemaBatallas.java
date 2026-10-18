@@ -6,6 +6,7 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Guarda las batallas y los datos precargados (tipos de barco y tácticas, p.
@@ -58,7 +59,12 @@ public class SistemaBatallas {
      * en vez de comparar batalla.getLugar().equals(lugar) acá mismo?
      */
     private void validarLugarLibre(String lugar) throws BatallaNavalException {
-       
+        for (Batalla batalla : batallas) {
+            if (batalla.getLugar().equals(lugar)) {
+                throw new BatallaNavalException(
+                        "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
+            }
+        }
     }
 
     /**
@@ -72,7 +78,13 @@ public class SistemaBatallas {
      * - Ir concatenando las letras en un String y devolverlo.
      */
     private String generarLugarAleatorio() {
-        return "XXXXXX"; // TODO: reemplazar
+        Random r = new Random();
+        String lugar = "";
+        for (int i = 0; i < 6; i++) {
+            char letra = (char) ('A' + r.nextInt(26)); // 0..25 -> 'A'..'Z'
+            lugar = lugar + letra;
+        }
+        return lugar;
     }
 
     public void agregarTipoDeBarco(TipoDeBarco tipo) {
@@ -99,12 +111,26 @@ public class SistemaBatallas {
     public List<Tactica> getTacticas() {
         return tacticas;
     }
-
-    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica) throws BatallaNavalException {
+    /**
+     * cantidades.get(i) es la cantidad del tipo tiposDeBarco.get(i): la vista
+     * muestra
+     * los tipos en el mismo orden en que los devuelve getTiposDeBarco().
+     */
+    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica,
+            List<Integer> cantidades) throws BatallaNavalException {
+        if (lugar == null || lugar.trim().isEmpty()) {
+            lugar = generarLugarAleatorio();
+        }
         validarLugarLibre(lugar);
         Tactica tacticaSeleccionada = buscarTactica(tactica);
+        if (cantidades.size() != tiposDeBarco.size()) {
+            throw new BatallaNavalException("Debe indicar una cantidad para cada tipo de barco");
+        }
         Batalla batalla = new Batalla(lugar, filas, columnas, tacticaSeleccionada);
-        agregarBatalla(batalla);
+        for (int i = 0; i < tiposDeBarco.size(); i++) {
+            batalla.agregarBarcos(tiposDeBarco.get(i), cantidades.get(i));
+        }
+        agregarBatalla(batalla); // llama a batalla.validar() y recién ahí la agrega
         return batalla;
     }
 

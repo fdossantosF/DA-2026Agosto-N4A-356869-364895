@@ -3,6 +3,8 @@ package ort.da.batallaNaval.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
+
 public class Fachada {
     private static Fachada instancia = null;
     private SistemaBatallas sb = new SistemaBatallas();
@@ -15,9 +17,10 @@ public class Fachada {
         return instancia;
     }
 
-    //el constructor tiene que ser privado para que no se pueda instanciar desde afuera
-    private Fachada(){
-       sb = new SistemaBatallas();
+    // el constructor tiene que ser privado para que no se pueda instanciar desde
+    // afuera
+    private Fachada() {
+        sb = new SistemaBatallas();
     }
 
     public int hashCode() {
@@ -32,7 +35,7 @@ public class Fachada {
         sb.agregarTactica(tactica);
     }
 
-    public void agregarBatalla(Batalla batalla) {
+    public void agregarBatalla(Batalla batalla) throws BatallaNavalException {
         sb.agregarBatalla(batalla);
     }
 
@@ -56,12 +59,9 @@ public class Fachada {
         return sb.toString();
     }
 
-    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica) {
-        return sb.crearBatalla(lugar, filas, columnas, tactica);
+    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica,
+            List<Integer> cantidades) throws BatallaNavalException {
+        return sb.crearBatalla(lugar, filas, columnas, tactica, cantidades);
     }
 
-   
-
-    
 }
-

@@ -3,6 +3,8 @@ package ort.da.batallaNaval.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
+
 /** La flota de la batalla (Batalla 1 — 1 Flota). Modelo conceptual: compuesta por 1..* Barcos. */
 public class Flota {
 
@@ -53,4 +55,10 @@ public class Flota {
     public List<Barco> getBarcos() {
         return barcos;
     }
+
+    public void validarCantBarcos() throws BatallaNavalException {
+    if (barcos.isEmpty()) {
+        throw new BatallaNavalException("La flota debe tener al menos un barco");
+    }
+}
 }
