@@ -10,7 +10,11 @@ public class Oceano {
     private int columnas;
     private Celda[][] celdas;
 
-    public Oceano(int filas, int columnas) {
+    public Oceano(int filas, int columnas) throws BatallaNavalException {
+        if (filas < 6 || filas > 12 || columnas < 6 || columnas > 12) {
+            throw new BatallaNavalException(
+                    "Las celdas horizontales y verticales deben estar entre 6 y 12");
+        }
         this.filas = filas;
         this.columnas = columnas;
         this.celdas = new Celda[filas][columnas];
@@ -32,27 +36,6 @@ public class Oceano {
         return celdas[fila][columna];
     }
 
-    /**
-     * Experto: el océano conoce todas sus celdas, entonces es quien puede validar
-     * y ubicar un barco. La celda indicada es la proa (CU02, paso 6, p. 9).
-     *
-     * TODO: implementar las tres validaciones del flujo alternativo 5 (p. 9):
-     * 1. ninguna parte del barco cae fuera del océano (usar estaDentro)
-     * 2. ninguna celda ya está ocupada
-     * 3. ninguna celda vecina (incluidas diagonales) está ocupada
-     * Si alguna falla, lanzar BatallaNavalException con un mensaje claro.
-     * Si todas pasan, llamar barco.agregarCelda(...) para cada celda.
-     */
-    public void posicionar(Barco barco, int fila, int columna, Orientacion orientacion)
-            throws BatallaNavalException {
-        throw new BatallaNavalException("Posicionar barcos todavía no está implementado");
-    }
-
-    /**
-     * Experto: el océano conoce todas sus celdas y cada celda sabe si tiene barco
-     * y si fue disparada. Si no queda ninguna parte de barco sin disparar, están
-     * todos hundidos.
-     */
     public boolean todosLosBarcosHundidos() {
         for (int f = 0; f < filas; f++) {
             for (int c = 0; c < columnas; c++) {
@@ -172,15 +155,15 @@ public class Oceano {
 
     // /** Las 8 celdas de alrededor, diagonales incluidas. */
     // private boolean tieneVecinoConBarco(int fila, int columna) {
-    //     for (int f = fila - 1; f <= fila + 1; f++) {
-    //         for (int c = columna - 1; c <= columna + 1; c++) {
-    //             Celda vecina = getCelda(f, c); // getCelda devuelve null si está fuera
-    //             if (vecina != null && vecina.tieneBarco()) {
-    //                 return true;
-    //             }
-    //         }
-    //     }
-    //     return false;
+    // for (int f = fila - 1; f <= fila + 1; f++) {
+    // for (int c = columna - 1; c <= columna + 1; c++) {
+    // Celda vecina = getCelda(f, c); // getCelda devuelve null si está fuera
+    // if (vecina != null && vecina.tieneBarco()) {
+    // return true;
+    // }
+    // }
+    // }
+    // return false;
     // }
 
     public void validarDensidad(Flota flota) throws BatallaNavalException {
@@ -188,14 +171,6 @@ public class Oceano {
         if (densidad >= 0.25) {
             throw new BatallaNavalException(
                     "La flota no entra en el océano: los barcos deben ocupar menos del 25% de las celdas");
-        }
-    }
-
-    /** Letra p. 9: cada dimensión del océano entre 6 y 12. */
-    public void validarTamanio() throws BatallaNavalException {
-        if (filas < 6 || filas > 12 || columnas < 6 || columnas > 12) {
-            throw new BatallaNavalException(
-                    "Las celdas horizontales y verticales deben estar entre 6 y 12");
         }
     }
 }

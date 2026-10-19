@@ -7,7 +7,7 @@ public class JugadorHumano {
     @Getter
     private Oceano oceano;
 
-    public JugadorHumano(int filas, int columnas) {
+    public JugadorHumano(int filas, int columnas) throws BatallaNavalException {
         this.oceano = new Oceano(filas, columnas);
     }
 
@@ -34,7 +34,6 @@ public class JugadorHumano {
     }
 
     public void validarOceano(Flota flota) throws BatallaNavalException {
-        oceano.validarTamanio();
         oceano.validarDensidad(flota);
     }
 }

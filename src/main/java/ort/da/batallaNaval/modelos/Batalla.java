@@ -14,7 +14,7 @@ public class Batalla {
     private List<Ronda> rondas = new ArrayList<>();
 
     // crearBatalla("Coral", 8, 8, 0, flota(0, 1, 0, 1, 0));
-    public Batalla(String lugar, int filas, int columnas, Tactica tactica) {
+    public Batalla(String lugar, int filas, int columnas, Tactica tactica) throws BatallaNavalException {
         this.lugar = lugar;
         this.humano = new JugadorHumano(filas, columnas);
         this.maquina = new JugadorMaquina(filas, columnas, tactica);

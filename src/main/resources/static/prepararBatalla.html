@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparar batalla</title>
+    <link rel="stylesheet" href="prepararBatalla.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="lema">
+            <span class="ancla">⚓</span>
+            <span>SUPERVISA. PLANIFICA. COMBATE.</span>
+        </div>
+        <div class="lema-derecha">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+    </header>
+
+    <main class="contenedor">
+        <section class="tarjeta">
+            <a href="salaDeOperaciones.html" class="volver">‹ Volver a la sala de operaciones</a>
+
+            <h1 class="titulo"><span class="icono-titulo">☸</span> Preparar una nueva batalla</h1>
+            <p class="subtitulo">Configura el escenario, tu flota y la táctica del oponente. Luego podrás desplegar tus barcos en el tablero.</p>
+
+            <div id="mensajes" class="mensajes oculto"></div>
+
+            <div class="paneles">
+                <div class="panel">
+                    <div class="panel-encabezado">
+                        <span class="panel-icono">🏝</span>
+                        <div>
+                            <h2>Lugar del combate</h2>
+                            <p>Cada batalla tiene su propia historia.</p>
+                        </div>
+                    </div>
+                    <label for="lugar">Nombre del combate</label>
+                    <input type="text" id="lugar">
+                    <label for="tactica">Táctica de juego del oponente</label>
+                    <select id="tactica"></select>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-encabezado">
+                        <span class="panel-icono">🌊</span>
+                        <div>
+                            <h2>Océano</h2>
+                            <p>Define el tamaño del campo de batalla.</p>
+                        </div>
+                    </div>
+                    <label for="columnas">Celdas horizontales (ancho)</label>
+                    <input type="number" id="columnas" min="0">
+                    <label for="filas">Celdas verticales (alto)</label>
+                    <input type="number" id="filas" min="0">
+                </div>
+
+                <div class="panel">
+                    <div class="panel-encabezado">
+                        <span class="panel-icono">🚢</span>
+                        <div>
+                            <h2>Flota</h2>
+                            <p>Define la cantidad de barcos de cada tipo.</p>
+                        </div>
+                    </div>
+                    <table class="flota">
+                        <thead>
+                            <tr>
+                                <th>Tipo de barco</th>
+                                <th>Tamaño (celdas)</th>
+                                <th>Cantidad (0 - 6)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tiposDeBarcos"></tbody>
+                    </table>
+                    <div class="nota">
+                        <span class="nota-icono">ℹ</span>
+                        Ingrese una cantidad entre 0 y 6 para cada tipo de barco.
+                    </div>
+                </div>
+            </div>
+
+            <div class="acciones">
+                <button type="button" id="continuar" class="boton-continuar">Continuar ›</button>
+            </div>
+        </section>
+
+        <p class="pie">Grandes mares forjan grandes estrategias.</p>
+    </main>
+
+    <script type="module">
+        import CommandDispatcher from './CommandDispatcher.js';
+
+        const mensajes = document.getElementById('mensajes');
+        const selectTactica = document.getElementById('tactica');
+        const tablaBarcos = document.getElementById('tiposDeBarcos');
+
+        function mostrarMensaje(msg) {
+            mensajes.textContent = msg;
+            mensajes.classList.remove('oculto');
+        }
+
+        function limpiarMensaje() {
+            mensajes.textContent = '';
+            mensajes.classList.add('oculto');
+        }
+
+        const vista = CommandDispatcher.registerView('PrepararBatalla', {
+            urlInicio: '/prepararBatalla/vistaConectada',
+            onException: (msg) => mostrarMensaje(msg)
+        });
+
+        vista.handler('tacticas', (tacticas) => {
+            selectTactica.innerHTML = '';
+            tacticas.forEach(t => {
+                const opcion = document.createElement('option');
+                opcion.value = t.nombre;
+                opcion.textContent = t.nombre;
+                selectTactica.appendChild(opcion);
+            });
+        });
+
+        vista.handler('tiposDeBarcos', (tipos) => {
+            tablaBarcos.innerHTML = '';
+            tipos.forEach(tipo => {
+                const fila = document.createElement('tr');
+
+                const celdaNombre = document.createElement('td');
+                celdaNombre.innerHTML = '<span class="barco-icono">🚢</span> ';
+                celdaNombre.appendChild(document.createTextNode(tipo.nombre));
+
+                const celdaTamanio = document.createElement('td');
+                celdaTamanio.textContent = tipo.tamanio;
+
+                const celdaCantidad = document.createElement('td');
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.min = 0;
+                input.value = 0;
+                input.className = 'cantidad';
+                celdaCantidad.appendChild(input);
+
+                fila.append(celdaNombre, celdaTamanio, celdaCantidad);
+                tablaBarcos.appendChild(fila);
+            });
+        });
+
+        vista.handler('batallaCreada', (url) => {
+            window.location.href = url;
+        });
+
+        document.getElementById('continuar').addEventListener('click', () => {
+            limpiarMensaje();
+            const cantidades = Array.from(tablaBarcos.querySelectorAll('input.cantidad'))
+                .map(i => i.value)
+                .join(',');
+            CommandDispatcher.submit('/prepararBatalla/prepararNuevaBatalla', {
+                lugar: document.getElementById('lugar').value,
+                tactica: selectTactica.value,
+                filas: document.getElementById('filas').value,
+                columnas: document.getElementById('columnas').value,
+                cantidades: cantidades
+            });
+        });
+
+        CommandDispatcher.startView(vista);
+    </script>
+</body>
+</html>

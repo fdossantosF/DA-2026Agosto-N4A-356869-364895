@@ -34,7 +34,7 @@ public class PresentadorPrepararBatalla {
             @RequestParam int columnas, @RequestParam String tactica,
             @RequestParam List<Integer> cantidades) throws BatallaNavalException {
         batalla = f.crearBatalla(lugar, filas, columnas, tactica, cantidades);
-        //return new Command ("desplegarFlota", "desplegandoFlota.html");
+        return Commands.create(null);
     }
     // return new Command("accesoPermitido","crearContacto.html");
 

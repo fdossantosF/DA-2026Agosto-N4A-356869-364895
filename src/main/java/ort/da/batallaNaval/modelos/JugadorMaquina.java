@@ -1,10 +1,12 @@
 package ort.da.batallaNaval.modelos;
 
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
+
 public class JugadorMaquina {
     private Oceano oceano;
     private Tactica tactica;
 
-    public JugadorMaquina(int filas, int columnas, Tactica tactica) {
+    public JugadorMaquina(int filas, int columnas, Tactica tactica) throws BatallaNavalException {
         this.oceano = new Oceano(filas, columnas);
         this.tactica = tactica;
     }
