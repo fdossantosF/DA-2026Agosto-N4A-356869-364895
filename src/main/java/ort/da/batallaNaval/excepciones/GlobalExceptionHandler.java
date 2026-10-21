@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 
 public class GlobalExceptionHandler {
-    private final int errorCodeStatus = 299; // cambiar si se quiere otro codigo para indicar excepcion de
+    private final int errorCodeStatus = 299; //lo conoce el command dispatcher  cambiar si se quiere otro codigo para indicar excepcion de
 
     @ExceptionHandler(BatallaNavalException.class)
     public ResponseEntity<String> manejarException(BatallaNavalException ex) {

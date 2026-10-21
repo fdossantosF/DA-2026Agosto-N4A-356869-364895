@@ -64,4 +64,8 @@ public class Fachada {
         return sb.crearBatalla(lugar, filas, columnas, tactica, cantidades);
     }
 
+    public Batalla buscarBatalla(String lugar) throws BatallaNavalException{
+        return sb.buscarBatalla(lugar);
+    }
+
 }

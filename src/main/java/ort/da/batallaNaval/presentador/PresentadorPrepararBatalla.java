@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import ort.da.batallaNaval.modelos.Fachada;
 import ort.da.batallaNaval.modelos.Batalla;
 import ort.da.batallaNaval.modelos.Tactica;
+import jakarta.servlet.http.HttpSession;
+import ort.da.batallaNaval.dtos.BatallaDto;
 import ort.da.batallaNaval.dtos.tacticaDto;
 import ort.da.batallaNaval.dtos.tipoDeBarcoDto;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
@@ -18,8 +20,12 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 @RestController
 @RequestMapping("/prepararBatalla")
 public class PresentadorPrepararBatalla {
-    private Fachada f = Fachada.getInstancia();
-    private Batalla batalla = null;
+    private Fachada f;
+    // private Batalla batalla = null;
+
+    public PresentadorPrepararBatalla(Fachada fachada) {
+        this.f = fachada;
+    }
 
     @PostMapping("/vistaConectada")
     public Commands vistaConectada() {
@@ -32,13 +38,19 @@ public class PresentadorPrepararBatalla {
     @PostMapping("/prepararNuevaBatalla")
     public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas,
             @RequestParam int columnas, @RequestParam String tactica,
-            @RequestParam List<Integer> cantidades) throws BatallaNavalException {
+            @RequestParam List<Integer> cantidades, HttpSession session) throws BatallaNavalException {
         batalla = f.crearBatalla(lugar, filas, columnas, tactica, cantidades);
-        return Commands.create(null);
+        session.setAttribute("batalla", new BatallaDto(batalla));
+        return Commands.create(irADesplegarFlota());
+
+        //si no se crea la batalla y no se redirecciona a desplegar flota, a donde va?
     }
     // return new Command("accesoPermitido","crearContacto.html");
 
+    private Command irADesplegarFlota() {
+        return new Command("desplegarFlota", "desplegarFlota.html");
 
+    }
 
     // COMMANDS
     private Command tacticas() {

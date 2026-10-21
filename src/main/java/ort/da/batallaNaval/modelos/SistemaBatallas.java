@@ -134,4 +134,15 @@ public class SistemaBatallas {
         return batalla;
     }
 
+    public Batalla buscarBatalla(String lugar) throws BatallaNavalException{
+        for(Batalla b: batallas){
+            if(b.getLugar().equals(lugar)){
+                return b;
+            }
+            throw new BatallaNavalException("La batalla no existe");
+
+        }
+
+    }
+
 }
