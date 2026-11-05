@@ -67,7 +67,7 @@ public class Flota {
             throw new BatallaNavalException("La flota debe tener al menos un barco");
         }
     }
-
+//cambio
     public boolean flotaEstaPosicionada() {
         return getBarcosSinPosicionar().isEmpty();
     }
