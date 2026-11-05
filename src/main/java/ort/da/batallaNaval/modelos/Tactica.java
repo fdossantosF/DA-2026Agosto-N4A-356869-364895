@@ -1,19 +1,19 @@
 package ort.da.batallaNaval.modelos;
 
+import lombok.Getter;
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
+
 /**
  * Tactica
  */
 public abstract class Tactica {
+    @Getter 
     private String nombre;
 
     public Tactica(String nombre) {
         this.nombre = nombre;
     }
-
-    /** Devuelve la próxima celda a la que hay que disparar en el océano enemigo. */
+    
     public abstract Celda elegirCelda(Oceano oceanoEnemigo);
 
-    public String getNombre() {
-        return nombre;
-    }
 }

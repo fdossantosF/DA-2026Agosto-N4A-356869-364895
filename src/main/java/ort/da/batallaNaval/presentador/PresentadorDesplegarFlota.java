@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
 import ort.da.batallaNaval.dtos.BatallaDto;
+import ort.da.batallaNaval.excepciones.BatallaNavalException;
 import ort.da.batallaNaval.modelos.Batalla;
 import ort.da.batallaNaval.modelos.Fachada;
 
@@ -18,7 +19,7 @@ public class PresentadorDesplegarFlota {
         this.f = fachada;
     }
      @PostMapping("/vistaConectada")
-    public Commands vistaConectada(@SessionAttribute(name="batalla", required=false) BatallaDto batallaDto) {
+    public Commands vistaConectada(@SessionAttribute(name="batalla", required=false) BatallaDto batallaDto) throws BatallaNavalException {
         if(batallaDto!=null){
             Batalla batalla = f.buscarBatalla(batallaDto.getLugar());
 

@@ -6,6 +6,7 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 public class JugadorHumano {
     @Getter
     private Oceano oceano;
+    private Flota flota = new Flota();
 
     public JugadorHumano(int filas, int columnas) throws BatallaNavalException {
         this.oceano = new Oceano(filas, columnas);
@@ -20,11 +21,6 @@ public class JugadorHumano {
         return new Disparo(celda);
     }
 
-    /**
-     * Un jugador pierde cuando todos sus barcos están hundidos (p. 4). Se le
-     * pregunta
-     * a su propio océano, que conoce sus celdas.
-     */
     public boolean estaDerrotado() {
         return oceano.todosLosBarcosHundidos();
     }
@@ -33,7 +29,28 @@ public class JugadorHumano {
         return oceano;
     }
 
-    public void validarOceano(Flota flota) throws BatallaNavalException {
+    public void validarOceano() throws BatallaNavalException {
         oceano.validarDensidad(flota);
+    }
+
+    public void agregarBarcos(TipoDeBarco tipo, int cantidad) throws BatallaNavalException {
+        // if (cantidad < 0 || cantidad > 6) {
+        // throw new BatallaNavalException(
+        // "La cantidad de " + tipo.getNombre() + " debe estar entre 0 y 6");
+        // }
+        for (int i = 0; i < cantidad; i++) {
+            flota.agregarBarco(new Barco(tipo));
+        }
+    }
+
+    public void validarFlota() throws BatallaNavalException {
+        flota.validarCantBarcos();
+        oceano.validarDensidad(flota);
+    }
+
+    public void validarFlotaPosicionada() throws BatallaNavalException {
+        if (!flota.flotaEstaPosicionada()) {
+            throw new BatallaNavalException("Debe posicionar todos sus barcos primero");
+        }
     }
 }

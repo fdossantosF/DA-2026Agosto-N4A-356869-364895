@@ -1,7 +1,6 @@
 package ort.da.batallaNaval.modelos;
 
 import ort.da.batallaNaval.enums.Orientacion;
-import ort.da.batallaNaval.enums.ResultadoDisparo;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 import java.util.ArrayList;
@@ -25,12 +24,12 @@ public class SistemaBatallas {
 
     private List<Batalla> batallas = new ArrayList<>();
     private List<TipoDeBarco> tiposDeBarco = new ArrayList<>();
-    private List<Tactica> tacticas = new ArrayList<>();
+    private List<TipoTactica> tipoTacticas = new ArrayList<>();
 
-    public Tactica buscarTactica(String nombre) throws BatallaNavalException {
-        for (Tactica t : tacticas) {
-            if (t.getNombre().equals(nombre)) {
-                return t;
+    public TipoTactica buscarTipoTactica(String nombre) throws BatallaNavalException {
+        for (TipoTactica tt : tipoTacticas) {
+            if (tt.getNombre().equals(nombre)) {
+                return tt;
             }
         }
         throw new BatallaNavalException("No se encontró la táctica: " + nombre);
@@ -91,8 +90,8 @@ public class SistemaBatallas {
         tiposDeBarco.add(tipo);
     }
 
-    public void agregarTactica(Tactica tactica) {
-        tacticas.add(tactica);
+    public void agregarTipoTactica(TipoTactica tipoTactica) {
+        tipoTacticas.add(tipoTactica);
     }
 
     public void agregarBatalla(Batalla batalla) throws BatallaNavalException {
@@ -108,8 +107,8 @@ public class SistemaBatallas {
         return tiposDeBarco;
     }
 
-    public List<Tactica> getTacticas() {
-        return tacticas;
+    public List<TipoTactica> getTacticas() {
+        return tipoTacticas;
     }
     /**
      * cantidades.get(i) es la cantidad del tipo tiposDeBarco.get(i): la vista
@@ -122,7 +121,7 @@ public class SistemaBatallas {
             lugar = generarLugarAleatorio();
         }
         validarLugarLibre(lugar);
-        Tactica tacticaSeleccionada = buscarTactica(tactica);
+        TipoTactica tacticaSeleccionada = buscarTipoTactica(tactica);
         if (cantidades.size() != tiposDeBarco.size()) {
             throw new BatallaNavalException("Debe indicar una cantidad para cada tipo de barco");
         }
@@ -142,7 +141,7 @@ public class SistemaBatallas {
             throw new BatallaNavalException("La batalla no existe");
 
         }
-
+        return null;
     }
 
 }

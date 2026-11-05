@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ort.da.batallaNaval.modelos.Fachada;
 import ort.da.batallaNaval.modelos.Batalla;
-import ort.da.batallaNaval.modelos.Tactica;
 import jakarta.servlet.http.HttpSession;
 import ort.da.batallaNaval.dtos.BatallaDto;
 import ort.da.batallaNaval.dtos.tacticaDto;
@@ -21,7 +20,7 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 @RequestMapping("/prepararBatalla")
 public class PresentadorPrepararBatalla {
     private Fachada f;
-    // private Batalla batalla = null;
+    private Batalla batalla = null;
 
     public PresentadorPrepararBatalla(Fachada fachada) {
         this.f = fachada;

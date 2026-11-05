@@ -5,7 +5,10 @@ import java.util.List;
 
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
-/** La flota de la batalla (Batalla 1 — 1 Flota). Modelo conceptual: compuesta por 1..* Barcos. */
+/**
+ * La flota de la batalla (Batalla 1 — 1 Flota). Modelo conceptual: compuesta
+ * por 1..* Barcos.
+ */
 public class Flota {
 
     private List<Barco> barcos = new ArrayList<>();
@@ -14,7 +17,10 @@ public class Flota {
         barcos.add(barco);
     }
 
-    /** La flota está hundida cuando todos sus barcos lo están (p. 4, "Fin de la batalla"). */
+    /**
+     * La flota está hundida cuando todos sus barcos lo están (p. 4, "Fin de la
+     * batalla").
+     */
     public boolean estaHundida() {
         for (Barco barco : barcos) {
             if (!barco.isHundido()) {
@@ -57,8 +63,12 @@ public class Flota {
     }
 
     public void validarCantBarcos() throws BatallaNavalException {
-    if (barcos.isEmpty()) {
-        throw new BatallaNavalException("La flota debe tener al menos un barco");
+        if (barcos.isEmpty()) {
+            throw new BatallaNavalException("La flota debe tener al menos un barco");
+        }
     }
-}
+
+    public boolean flotaEstaPosicionada() {
+        return getBarcosSinPosicionar().isEmpty();
+    }
 }

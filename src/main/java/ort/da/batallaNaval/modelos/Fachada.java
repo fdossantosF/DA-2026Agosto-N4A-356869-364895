@@ -31,8 +31,8 @@ public class Fachada {
         sb.agregarTipoDeBarco(tipo);
     }
 
-    public void agregarTactica(Tactica tactica) {
-        sb.agregarTactica(tactica);
+    public void agregarTactica(TipoTactica tactica) {
+        sb.agregarTipoTactica(tactica);
     }
 
     public void agregarBatalla(Batalla batalla) throws BatallaNavalException {
@@ -47,7 +47,7 @@ public class Fachada {
         return sb.getTiposDeBarco();
     }
 
-    public List<Tactica> getTacticas() {
+    public List<TipoTactica> getTacticas() {
         return sb.getTacticas();
     }
 

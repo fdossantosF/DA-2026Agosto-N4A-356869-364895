@@ -2,6 +2,7 @@ package ort.da.batallaNaval.dtos;
 import java.util.ArrayList;
 import java.util.List;
 import ort.da.batallaNaval.modelos.Tactica;
+import ort.da.batallaNaval.modelos.TipoTactica;
 
 public class tacticaDto {
     private String nombre;
@@ -10,9 +11,9 @@ public class tacticaDto {
         this.nombre = nombre;
     }
 
-    public static List<tacticaDto> listaTacticasDtos(List<Tactica> lista) {
+    public static List<tacticaDto> listaTacticasDtos(List<TipoTactica> lista) {
         List<tacticaDto> dtos = new ArrayList<>();
-        for (Tactica t : lista) {
+        for (TipoTactica t : lista) {
             dtos.add(new tacticaDto(t.getNombre()));
         }
         return dtos;
