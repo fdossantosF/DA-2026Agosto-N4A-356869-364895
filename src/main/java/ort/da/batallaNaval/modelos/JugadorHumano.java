@@ -1,11 +1,14 @@
 package ort.da.batallaNaval.modelos;
 
+import java.util.List;
+
 import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class JugadorHumano {
     @Getter
     private Oceano oceano;
+    @Getter
     private Flota flota = new Flota();
 
     public JugadorHumano(int filas, int columnas) throws BatallaNavalException {
@@ -14,7 +17,7 @@ public class JugadorHumano {
 
     /** Dispara a una celda del océano de la máquina. */
     public Disparo disparar(JugadorMaquina oponente, int fila, int columna) throws BatallaNavalException {
-        Celda celda = oponente.getOceano().getCelda(fila, columna);
+        Celda celda = oponente.getOceano().getCeldaSiExiste(fila, columna);
         if (celda == null) {
             throw new BatallaNavalException("La celda está fuera del océano");
         }
@@ -25,19 +28,7 @@ public class JugadorHumano {
         return oceano.todosLosBarcosHundidos();
     }
 
-    public Oceano getOceano() {
-        return oceano;
-    }
-
-    public void validarOceano() throws BatallaNavalException {
-        oceano.validarDensidad(flota);
-    }
-
     public void agregarBarcos(TipoDeBarco tipo, int cantidad) throws BatallaNavalException {
-        // if (cantidad < 0 || cantidad > 6) {
-        // throw new BatallaNavalException(
-        // "La cantidad de " + tipo.getNombre() + " debe estar entre 0 y 6");
-        // }
         for (int i = 0; i < cantidad; i++) {
             flota.agregarBarco(new Barco(tipo));
         }
@@ -53,4 +44,39 @@ public class JugadorHumano {
             throw new BatallaNavalException("Debe posicionar todos sus barcos primero");
         }
     }
+
+    public List<Barco> getFlotaOrdenada() {
+        return this.flota.getBarcosDisponiblesOrdenados();
+    }
+
+    public void posicionarBarco(Barco barco, int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
+        this.oceano.posicionar(barco, fila, columna, to);
+    }
+
+    public String getTipoBarco() throws BatallaNavalException {
+        return this.flota.getTipoBarco();
+    }
+
+    public List<Celda> getCeldasConBarco() {
+        return oceano.getCeldasConBarco();
+    }
+
+
+    public int getPartesSanas() {
+        return flota.getPartesSanas();
+    }
+
+    public int getTamanioFlota() {
+       return flota.getTamanioTotal();
+    }
+
+
+    public int getAncho() {
+        return oceano.getColumnas();
+    }
+
+    public int getAlto() {
+       return oceano.getFilas();
+    }
+
 }

@@ -2,10 +2,14 @@ package ort.da.batallaNaval.dtos;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import lombok.Getter;
 import ort.da.batallaNaval.modelos.TipoDeBarco;
 
 public class tipoDeBarcoDto {
+    @Getter 
     private String nombre;
+    @Getter
     private int tamanio;
 
     public tipoDeBarcoDto(String nombre, int tamanio) {
@@ -13,16 +17,8 @@ public class tipoDeBarcoDto {
         this.tamanio = tamanio;
     }
 
-    public String getNombre() {
-        return nombre;
-    }
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public int getTamanio() {
-        return tamanio;
     }
 
     public void setTamanio(int tamanio) {

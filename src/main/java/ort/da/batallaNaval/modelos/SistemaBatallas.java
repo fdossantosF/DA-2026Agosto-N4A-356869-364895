@@ -1,11 +1,12 @@
 package ort.da.batallaNaval.modelos;
 
-import ort.da.batallaNaval.enums.Orientacion;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import lombok.Getter;
 
 /**
  * Guarda las batallas y los datos precargados (tipos de barco y tácticas, p.
@@ -22,19 +23,14 @@ import java.util.Random;
  */
 public class SistemaBatallas {
 
+    @Getter
     private List<Batalla> batallas = new ArrayList<>();
+    @Getter
     private List<TipoDeBarco> tiposDeBarco = new ArrayList<>();
+    @Getter
     private List<TipoTactica> tipoTacticas = new ArrayList<>();
-
-    public TipoTactica buscarTipoTactica(String nombre) throws BatallaNavalException {
-        for (TipoTactica tt : tipoTacticas) {
-            if (tt.getNombre().equals(nombre)) {
-                return tt;
-            }
-        }
-        throw new BatallaNavalException("No se encontró la táctica: " + nombre);
-
-    }
+    @Getter
+    private List<TipoOrientacion> orientaciones = new ArrayList<>();
 
     /**
      * CU02, pasos 3 y 4 (p. 8). Si alguna validación falla se lanza la excepción y
@@ -66,12 +62,8 @@ public class SistemaBatallas {
         }
     }
 
-    /**
-     * CU02, flujo alternativo 3 (p. 9): "un texto aleatorio de 6 caracteres
-     * alfabéticos
-     * en mayúsculas".
-     *
-     * TODO (defensa): implementar con un for de 6 vueltas.
+    /*
+     * texto aleatorio de 6 caracteres alfabéticos en mayúsculas".
      * - java.util.Random tiene nextInt(26), que da un número de 0 a 25.
      * - (char) ('A' + numero) convierte ese número en una letra de la A a la Z.
      * - Ir concatenando las letras en un String y devolverlo.
@@ -99,33 +91,21 @@ public class SistemaBatallas {
         batallas.add(batalla);
     }
 
-    public List<Batalla> getBatallas() {
-        return batallas;
-    }
-
-    public List<TipoDeBarco> getTiposDeBarco() {
-        return tiposDeBarco;
-    }
-
-    public List<TipoTactica> getTacticas() {
-        return tipoTacticas;
-    }
     /**
      * cantidades.get(i) es la cantidad del tipo tiposDeBarco.get(i): la vista
      * muestra
      * los tipos en el mismo orden en que los devuelve getTiposDeBarco().
      */
-    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica,
+    public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
         if (lugar == null || lugar.trim().isEmpty()) {
             lugar = generarLugarAleatorio();
         }
         validarLugarLibre(lugar);
-        TipoTactica tacticaSeleccionada = buscarTipoTactica(tactica);
         if (cantidades.size() != tiposDeBarco.size()) {
             throw new BatallaNavalException("Debe indicar una cantidad para cada tipo de barco");
         }
-        Batalla batalla = new Batalla(lugar, filas, columnas, tacticaSeleccionada);
+        Batalla batalla = new Batalla(lugar, filas, columnas, tt);
         for (int i = 0; i < tiposDeBarco.size(); i++) {
             batalla.agregarBarcos(tiposDeBarco.get(i), cantidades.get(i));
         }
@@ -133,15 +113,48 @@ public class SistemaBatallas {
         return batalla;
     }
 
-    public Batalla buscarBatalla(String lugar) throws BatallaNavalException{
-        for(Batalla b: batallas){
-            if(b.getLugar().equals(lugar)){
+    public Batalla buscarBatalla(String lugar) throws BatallaNavalException {
+        for (Batalla b : batallas) {
+            if (b.getLugar().equals(lugar)) {
                 return b;
             }
-            throw new BatallaNavalException("La batalla no existe");
-
         }
-        return null;
+        throw new BatallaNavalException("La batalla no existe");
     }
 
+    public void agregarOrientacion(TipoOrientacion tipo) {
+        orientaciones.add(tipo);
+    }
+
+    public TipoTactica getPosTipoTactica(int posTactica) {
+        return tipoTacticas.get(posTactica);
+    }
+
+    public int getTotalGanadas() {
+        int ganadas = 0;
+        for (Batalla batalla : batallas) {
+            if (batalla.esGanada()) {
+                ganadas++;
+            }
+        }
+        return ganadas;
+    }
+
+    public int getTotalPerdidas() {
+        int perdidas = 0;
+        for (Batalla batalla : batallas) {
+            if (batalla.esPerdida()) {
+                perdidas++;
+            }
+        }
+        return perdidas;
+    }
+
+    public int getPorcentajeExito(){
+        if(batallas.isEmpty()){
+            return 0;
+        } 
+
+        return (getTotalGanadas()*100)/batallas.size();
+    }
 }

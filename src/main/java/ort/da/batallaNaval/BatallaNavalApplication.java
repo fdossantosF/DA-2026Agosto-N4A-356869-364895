@@ -8,7 +8,7 @@ import ort.da.batallaNaval.modelos.DatosPrueba;
 public class BatallaNavalApplication {
 
 	public static void main(String[] args) {
-		DatosPrueba.cargar();
+		DatosPrueba.cargarDatos();
 		SpringApplication.run(BatallaNavalApplication.class, args);
 	}
 

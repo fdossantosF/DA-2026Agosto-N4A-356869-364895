@@ -43,7 +43,7 @@ public class TacticaCazaYAtaque extends Tactica {
         List<Celda> impactos = new ArrayList<>();
         for (int f = 0; f < oceano.getFilas(); f++) {
             for (int c = 0; c < oceano.getColumnas(); c++) {
-                Celda celda = oceano.getCelda(f, c);
+                Celda celda = oceano.getCeldaSiExiste(f, c);
                 if (celda.fueDisparada() && celda.tieneBarco() && !celda.getBarco().isHundido()) {
                     impactos.add(celda);
                 }
@@ -57,10 +57,10 @@ public class TacticaCazaYAtaque extends Tactica {
         int f = celda.getFila();
         int c = celda.getColumna();
         return new Celda[] {
-                oceano.getCelda(f - 1, c),
-                oceano.getCelda(f + 1, c),
-                oceano.getCelda(f, c - 1),
-                oceano.getCelda(f, c + 1)
+                oceano.getCeldaSiExiste(f - 1, c),
+                oceano.getCeldaSiExiste(f + 1, c),
+                oceano.getCeldaSiExiste(f, c - 1),
+                oceano.getCeldaSiExiste(f, c + 1)
         };
     }
 }

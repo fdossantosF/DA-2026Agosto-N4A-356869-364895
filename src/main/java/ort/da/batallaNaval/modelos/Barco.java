@@ -3,13 +3,15 @@ package ort.da.batallaNaval.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Barco
- */
-public class Barco {
+import lombok.Getter;
 
+public class Barco implements Comparable<Barco> {
+
+    @Getter
     private TipoDeBarco tipo;
+    @Getter
     private List<Celda> celdas = new ArrayList<>();
+    @Getter
     private boolean hundido = false;
 
     public Barco(TipoDeBarco tipo) {
@@ -20,11 +22,15 @@ public class Barco {
         return tipo.getTamanio();
     }
 
+    public String getNombreBarco(){
+        return this.tipo.getNombre();
+    }
+
     public boolean estaPosicionado() {
         return !celdas.isEmpty();
     }
 
-    /** Experto: el barco conoce sus celdas, entonces sabe cuántas partes siguen sanas. */
+    /*el barco conoce sus celdas, entonces sabe cuantas partes siguen sanas.*/
     public int getPartesSanas() {
         int sanas = 0;
         for (Celda celda : celdas) {
@@ -35,10 +41,6 @@ public class Barco {
         return sanas;
     }
 
-    /**
-     * Experto: el barco se entera de que le dispararon a una de sus celdas y él mismo
-     * actualiza si quedó hundido (sin partes sanas, p. 4). Nadie de afuera lo setea.
-     */
     public void recibirDisparo() {
         if (getPartesSanas() == 0) {
             hundido = true;
@@ -54,11 +56,9 @@ public class Barco {
         celda.setBarco(this);
     }
 
-    public TipoDeBarco getTipo() {
-        return tipo;
-    }
 
-    public List<Celda> getCeldas() {
-        return celdas;
+    @Override
+    public int compareTo(Barco otro) {
+        return otro.getTamanio() - this.getTamanio();
     }
 }

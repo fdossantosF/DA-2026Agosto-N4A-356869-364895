@@ -23,10 +23,6 @@ public class Fachada {
         sb = new SistemaBatallas();
     }
 
-    public int hashCode() {
-        return sb.hashCode();
-    }
-
     public void agregarTipoDeBarco(TipoDeBarco tipo) {
         sb.agregarTipoDeBarco(tipo);
     }
@@ -48,24 +44,42 @@ public class Fachada {
     }
 
     public List<TipoTactica> getTacticas() {
-        return sb.getTacticas();
+        return sb.getTipoTacticas();
     }
 
-    public boolean equals(Object obj) {
-        return sb.equals(obj);
-    }
 
-    public String toString() {
-        return sb.toString();
-    }
-
-    public Batalla crearBatalla(String lugar, int filas, int columnas, String tactica,
+    public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
-        return sb.crearBatalla(lugar, filas, columnas, tactica, cantidades);
+        return sb.crearBatalla(lugar, filas, columnas, tt, cantidades);
     }
 
     public Batalla buscarBatalla(String lugar) throws BatallaNavalException{
         return sb.buscarBatalla(lugar);
     }
 
+    public List<TipoOrientacion> getOrientaciones(){    
+        return sb.getOrientaciones();
+    }
+
+    public void agregarOrientacion(TipoOrientacion tipo) {
+        sb.agregarOrientacion(tipo);
+    }
+
+    public List<TipoTactica> getTipoTacticas() {
+       return sb.getTipoTacticas();
+    }
+
+    public int getTotalGanadas() {
+        return sb.getTotalGanadas();
+    }
+
+    public int getTotalPerdidas() {
+        return sb.getTotalPerdidas();
+    }
+
+    public int getPorcentajeExito() {
+        return sb.getPorcentajeExito();
+    }
+
+    
 }

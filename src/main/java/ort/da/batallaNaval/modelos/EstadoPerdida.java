@@ -19,4 +19,9 @@ public class EstadoPerdida extends EstadoBatalla {
         throw new BatallaNavalException("La batalla todavía no comenzó.");
 
     }
+
+    @Override 
+    public boolean esPerdida(){
+        return true;
+    }
 }

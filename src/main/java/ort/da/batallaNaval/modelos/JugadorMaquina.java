@@ -1,10 +1,16 @@
 package ort.da.batallaNaval.modelos;
 
+import java.util.Random;
+
+import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class JugadorMaquina {
+    @Getter
     private Oceano oceano;
+    @Getter
     private Tactica tactica;
+    @Getter
     private Flota flota = new Flota();
 
     public JugadorMaquina(int filas, int columnas, TipoTactica tipoTactica) throws BatallaNavalException {
@@ -12,10 +18,6 @@ public class JugadorMaquina {
         this.tactica = FabricaTacticas.crearTactica(tipoTactica);
     }
 
-    /**
-     * La máquina no sabe CÓMO elegir la celda: se lo delega a su táctica.
-     * Este llamado es polimórfico: cada subclase de Tactica responde distinto.
-     */
     public Disparo dispararSegunTactica(JugadorHumano oponente) throws BatallaNavalException {
         Celda elegida = tactica.elegirCelda(oponente.getOceano());
         if (elegida == null) {
@@ -28,16 +30,51 @@ public class JugadorMaquina {
         return oceano.todosLosBarcosHundidos();
     }
 
-    public Oceano getOceano() {
-        return oceano;
+    public void agregarBarcos(TipoDeBarco tipo, int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            flota.agregarBarco(new Barco(tipo));
+        }
     }
 
-    public Tactica getTactica() {
-        return tactica;
+    // intentos por barco para que el while nunca quede infinito
+    private static final int MAX_INTENTOS = 1000;
+
+    public void posicionarFlota() throws BatallaNavalException {
+        Random azar = new Random();
+
+        for (Barco barco : flota.getBarcosDisponiblesOrdenados()) {
+            boolean ubicado = false;
+            int intentos = 0;
+
+            while (!ubicado && intentos < MAX_INTENTOS) {
+                int fila = azar.nextInt(oceano.getFilas()); // fila al azar: 0 .. filas-1
+                int columna = azar.nextInt(oceano.getColumnas()); // columna al azar: 0 .. columnas-1
+
+                // Orientación al azar: por defecto horizontal; si la "moneda" da 1, vertical.
+                TipoOrientacion orientacion = TipoOrientacion.HORIZONTAL;
+                if (azar.nextInt(2) == 1) {
+                    orientacion = TipoOrientacion.VERTICAL;
+                }
+
+                try {
+                    oceano.posicionar(barco, fila, columna, orientacion);
+                    ubicado = true;
+                } catch (BatallaNavalException e) {
+                    intentos++;
+                }
+            }
+
+            if (!ubicado) {
+                throw new BatallaNavalException("La máquina no pudo ubicar su flota");
+            }
+        }
     }
 
-    public void validarFlota() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'validarFlota'");
+    public int getPartesSanas() {
+        return flota.getPartesSanas();
+    }
+
+    public int getTamanioFlota() {
+        return flota.getTamanioTotal();
     }
 }

@@ -13,7 +13,7 @@ public class TacticaSecuencial extends Tactica {
     public Celda elegirCelda(Oceano oceanoEnemigo) {
         for (int f = 0; f < oceanoEnemigo.getFilas(); f++) {
             for (int c = 0; c < oceanoEnemigo.getColumnas(); c++) {
-                Celda celda = oceanoEnemigo.getCelda(f, c);
+                Celda celda = oceanoEnemigo.getCeldaSiExiste(f, c);
                 if (!celda.fueDisparada()) {
                     return celda;
                 }

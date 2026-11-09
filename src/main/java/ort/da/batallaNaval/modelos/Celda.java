@@ -1,11 +1,16 @@
 package ort.da.batallaNaval.modelos;
+import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class Celda {
 
+    @Getter
     private int fila;
+    @Getter
     private int columna;
+    @Getter
     private Barco barco;
+    @Getter
     private Disparo disparo;
 
     public Celda(int fila, int columna) {
@@ -36,23 +41,8 @@ public class Celda {
         }
     }
 
-    public int getFila() {
-        return fila;
-    }
-
-    public int getColumna() {
-        return columna;
-    }
-
-    public Barco getBarco() {
-        return barco;
-    }
-
     public void setBarco(Barco barco) {
         this.barco = barco;
     }
 
-    public Disparo getDisparo() {
-        return disparo;
-    }
 }

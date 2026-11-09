@@ -55,7 +55,7 @@ public class TacticaEspiral extends Tactica {
 
     /** Si el océano no es cuadrado, parte de la espiral cae afuera: esas posiciones se ignoran. */
     private void agregarSiExiste(List<Celda> recorrido, Oceano oceano, int fila, int columna) {
-        Celda celda = oceano.getCelda(fila, columna);
+        Celda celda = oceano.getCeldaSiExiste(fila, columna);
         if (celda != null) {
             recorrido.add(celda);
         }

@@ -10,11 +10,10 @@ public class FabricaTacticas {
                 return new TacticaSecuencial();
             case "Espiral":
                 return new TacticaEspiral();
-            case "CazaYAtaque":
+            case "Caza y ataque":
                 return new TacticaCazaYAtaque();
             default:
                 return new TacticaSecuencial();
         }
-
     }
 }

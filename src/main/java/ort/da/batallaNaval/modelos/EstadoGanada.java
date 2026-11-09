@@ -6,7 +6,6 @@ public class EstadoGanada extends EstadoBatalla {
 
     public EstadoGanada(Batalla batalla) {
         super(batalla);
-        // TODO Auto-generated constructor stub
     }
 
     @Override
@@ -18,6 +17,11 @@ public class EstadoGanada extends EstadoBatalla {
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
         throw new BatallaNavalException("La batalla ya terminó.");
 
+    }
+
+    @Override 
+    public boolean esGanada(){
+        return true;
     }
 
 }

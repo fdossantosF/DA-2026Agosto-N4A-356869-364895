@@ -1,8 +1,12 @@
 package ort.da.batallaNaval.modelos;
 
+import lombok.Getter;
+
 public class TipoDeBarco {
 
+    @Getter
     private String nombre;
+    @Getter
     private int tamanio;
 
     public TipoDeBarco(String nombre, int tamanio) {
@@ -10,12 +14,5 @@ public class TipoDeBarco {
         this.tamanio = tamanio;
     }
 
-    public String getNombre() {
-        return nombre;
-    }
-
-    public int getTamanio() {
-        return tamanio;
-    }
     
 }
