@@ -18,7 +18,7 @@ public class Celda {
         this.columna = columna;
     }
 
-    /** Experto: la celda conoce su barco (null si es agua). */
+
     public boolean tieneBarco() {
         return barco != null;
     }
@@ -43,6 +43,14 @@ public class Celda {
 
     public void setBarco(Barco barco) {
         this.barco = barco;
+    }
+
+    public int getTamanioBarco() {
+      return this.barco.getTamanio();
+    }
+
+    public boolean isBarcoHundido() {
+        return this.barco.isHundido();
     }
 
 }

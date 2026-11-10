@@ -21,7 +21,7 @@ public class BatallaSalaDto {
     public BatallaSalaDto(Batalla b){
         this.lugar = b.getLugar();
         this.dimensiones = b.getAncho() + " x " + b.getAlto();
-        this.estado = b.getEstado().getNombre();
+        this.estado = b.getEstado();
         this.integridadPropia = b.getPartesSanasPropias() + "/" + b.getTamanioFlotaPropia();
         this.integridadEnemiga = b.getPartesSanasEnemigas() + "/" + b.getTamanioFlotaEnemiga();
 

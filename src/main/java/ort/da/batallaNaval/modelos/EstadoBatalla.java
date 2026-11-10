@@ -9,19 +9,16 @@ public abstract class EstadoBatalla {
     @Getter
     private String nombre;
 
-    public EstadoBatalla(String nombre) {
-        this.nombre = nombre;
-    }
 
-    public EstadoBatalla(Batalla batalla) {
+    public EstadoBatalla(Batalla batalla, String nombre) {
         this.batalla = batalla;
+        this.nombre = nombre;
     }
 
     public abstract void iniciarCombate() throws BatallaNavalException;
 
     public abstract void jugarRonda(int fila, int columna) throws BatallaNavalException;
 
-    
     public boolean esGanada() {
         return false;
     }
@@ -31,6 +28,6 @@ public abstract class EstadoBatalla {
     }
 
     public boolean estaEnPreparacion() {
-       return false;
+        return false;
     }
 }

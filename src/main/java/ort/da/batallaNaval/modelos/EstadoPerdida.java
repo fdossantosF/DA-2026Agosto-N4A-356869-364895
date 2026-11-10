@@ -4,9 +4,9 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class EstadoPerdida extends EstadoBatalla {
 
-    public EstadoPerdida(Batalla batalla) {
-        super(batalla);
-        // TODO Auto-generated constructor stub
+    public EstadoPerdida(Batalla batalla, String nombre) {
+        super(batalla, nombre);
+
     }
 
     @Override
@@ -20,8 +20,8 @@ public class EstadoPerdida extends EstadoBatalla {
 
     }
 
-    @Override 
-    public boolean esPerdida(){
+    @Override
+    public boolean esPerdida() {
         return true;
     }
 }

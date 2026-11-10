@@ -4,8 +4,9 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class EstadoGanada extends EstadoBatalla {
 
-    public EstadoGanada(Batalla batalla) {
-        super(batalla);
+    public EstadoGanada(Batalla batalla, String nombre) {
+        super(batalla, nombre);
+
     }
 
     @Override
@@ -19,8 +20,8 @@ public class EstadoGanada extends EstadoBatalla {
 
     }
 
-    @Override 
-    public boolean esGanada(){
+    @Override
+    public boolean esGanada() {
         return true;
     }
 

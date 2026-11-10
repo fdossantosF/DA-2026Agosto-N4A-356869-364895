@@ -9,7 +9,7 @@ public class BatallaDto {
 
     public BatallaDto(Batalla batalla) {
         this.lugar = batalla.getLugar();
-        this.estado = batalla.getEstado().getNombre();
+        this.estado = batalla.getEstado();
         //this.numeroDeRonda = batalla.getNumeroDeRonda();
     }
 

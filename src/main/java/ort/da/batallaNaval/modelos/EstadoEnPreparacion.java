@@ -4,10 +4,11 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class EstadoEnPreparacion extends EstadoBatalla {
 
-    public EstadoEnPreparacion(Batalla batalla) {
-        super(batalla);
-    }
+     public EstadoEnPreparacion(Batalla batalla, String nombre) {
+        super(batalla, nombre);
 
+    }
+    
     @Override
     public void iniciarCombate() throws BatallaNavalException {
         getBatalla().validarFlotaPosicionada();

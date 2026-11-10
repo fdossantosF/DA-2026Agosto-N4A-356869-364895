@@ -17,7 +17,6 @@ public class Batalla {
     private JugadorMaquina maquina;
     @Getter
     private List<Ronda> rondas = new ArrayList<>();
-    @Getter
     private EstadoBatalla estado;
 
     // crearBatalla("Coral", 8, 8, 0, flota(0, 1, 0, 1, 0));
@@ -32,6 +31,9 @@ public class Batalla {
         this.estado = estado;
     }
 
+    public String getEstado(){
+        return this.estado.getNombre();
+    }
     public void validar() throws BatallaNavalException {
         if (lugar == null || lugar.isEmpty()) {
             throw new BatallaNavalException("El lugar de la batalla no puede estar vacío");
@@ -148,5 +150,9 @@ public class Batalla {
 
     public boolean estaEnPreparacion() {
         return estado.estaEnPreparacion();
+    }
+
+    public int getNumeroRonda() {
+        return this.rondas.size() + 1;
     }
 }
