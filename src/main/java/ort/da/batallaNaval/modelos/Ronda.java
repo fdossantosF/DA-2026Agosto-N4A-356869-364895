@@ -7,7 +7,10 @@ public class Ronda {
     private int numero;
     @Getter
     private Disparo disparoHumano;
-    /** Puede quedar null: si el humano gana con su disparo, la máquina no llega a disparar. */
+    /**
+     * Puede quedar null: si el humano gana con su disparo, la máquina no llega a
+     * disparar.
+     */
     @Getter
     private Disparo disparoMaquina;
 
@@ -18,5 +21,13 @@ public class Ronda {
 
     public void registrarDisparoMaquina(Disparo disparoMaquina) {
         this.disparoMaquina = disparoMaquina;
+    }
+
+    public boolean humanoHundioBarco() {
+        return disparoHumano.hundioBarco();
+    }
+
+    public int getTamanioHundidoPorHumano() {
+        return disparoHumano.getTamanioBarco();
     }
 }

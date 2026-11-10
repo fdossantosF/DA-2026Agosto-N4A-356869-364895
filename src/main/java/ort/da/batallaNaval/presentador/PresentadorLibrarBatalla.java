@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.context.annotation.Scope;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
@@ -35,16 +36,34 @@ public class PresentadorLibrarBatalla {
         return Commands.create(lugarCombate(), oceanoHumano(), oceanoMaquina(), estadoBatalla());
     }
 
+    // NO ESTA COMPLETADO!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    @PostMapping("/disparar")
+    public void disparar(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal)
+            throws BatallaNavalException {
+        batalla.jugarRonda(coordenadaVertical, coordenadaHorizontal);
+        // Commands c = Commands.create();
+        // agregarDatosBatalla(c); // se repinta todo lo que cambia
+        // return c;
+    }
+
+    @PostMapping("/aguasPropias")
+    public Commands aguasPropias() throws BatallaNavalException {
+        throw new BatallaNavalException("No puede disparar a sus propias aguas");
+    }
+
+    @PostMapping("/volver")
+    public Commands volver() {
+        return Commands.create(new Command("irA", "/"));
+    }
+
     // COMMANDS
     private Command lugarCombate() {
         return new Command("lugarBatalla", batalla.getLugar());
     }
 
-
     private Command numeroRonda() {
-        return new Command("numeroRonda", batalla.getNumeroRonda()); 
+        return new Command("numeroRonda", batalla.getNumeroRonda());
     }
-
 
     private Command oceanoHumano() {
         return new Command("oceanoMaquina", batalla.getOceanoHumano());
@@ -54,7 +73,11 @@ public class PresentadorLibrarBatalla {
         return new Command("oceanoMaquina", batalla.getOceanoMaquina());
     }
 
-    private Command estadoBatalla(){
+    private Command estadoBatalla() {
         return new Command("estadoBatalla", batalla.getEstado());
+    }
+
+    private Command bajas() {
+        return new Command("bajasEnemigas", batalla.getBajasEnemigas());
     }
 }

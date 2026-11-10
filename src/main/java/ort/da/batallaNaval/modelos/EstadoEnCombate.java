@@ -4,8 +4,8 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class EstadoEnCombate extends EstadoBatalla {
 
-    public EstadoEnCombate(Batalla batalla, String nombre) {
-        super(batalla, nombre);
+    public EstadoEnCombate(Batalla batalla) {
+        super(batalla, "Perdida");
 
     }
 
@@ -16,12 +16,12 @@ public class EstadoEnCombate extends EstadoBatalla {
 
     @Override
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
-       getBatalla().jugarRonda(fila, columna);
-       if(getBatalla().esGanada()){
-        getBatalla().cambiarEstado(TipoEstado.GANADA);
-       }else{
-        getBatalla().cambiarEstado(TipoEstado.PERDIDA);
-       }
+        getBatalla().jugarRonda(fila, columna);
+        if (getBatalla().enemigoDerrotado()) {
+            getBatalla().cambiarEstado(new EstadoGanada(getBatalla()));
+        } else if (getBatalla().humanoDerrotado()) {
+            getBatalla().cambiarEstado(new EstadoPerdida(getBatalla()));
+        }
     }
 
 }

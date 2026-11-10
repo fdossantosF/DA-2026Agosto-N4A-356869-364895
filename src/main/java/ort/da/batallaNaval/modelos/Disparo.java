@@ -7,17 +7,19 @@ public class Disparo {
     @Getter
     private Celda celda;
     @Getter
-    private boolean hundioBarco;  
+    private boolean hundioBarco;
 
     public Disparo(Celda celda) throws BatallaNavalException {
         this.celda = celda;
-        celda.recibirDisparo(this);  
-       this.hundioBarco = celda.tieneBarco() && celda.isBarcoHundido();
+        celda.recibirDisparo(this);
+        this.hundioBarco = celda.tieneBarco() && celda.isBarcoHundido();
     }
 
-    public int getTamanioBarcoHundido() { 
-        return celda.getTamanioBarco(); 
+    public int getTamanioBarco() {
+        return celda.getTamanioBarco();
     }
 
-    
+    public boolean hundioBarco() {
+        return hundioBarco;
+    }
 }

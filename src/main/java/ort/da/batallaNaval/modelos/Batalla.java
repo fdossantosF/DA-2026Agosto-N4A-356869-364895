@@ -5,7 +5,6 @@ import java.util.List;
 
 import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
-import ort.da.batallaNaval.modelos.FabricaEstadosBatalla;
 
 public class Batalla {
 
@@ -31,9 +30,10 @@ public class Batalla {
         this.estado = estado;
     }
 
-    public String getEstado(){
+    public String getEstado() {
         return this.estado.getNombre();
     }
+
     public void validar() throws BatallaNavalException {
         if (lugar == null || lugar.isEmpty()) {
             throw new BatallaNavalException("El lugar de la batalla no puede estar vacío");
@@ -42,29 +42,30 @@ public class Batalla {
     }
 
     // STATE
-    public void cambiarEstado(TipoEstado tipo) throws BatallaNavalException {
-        this.estado = FabricaEstadosBatalla.crearEstado(tipo, this);
+    public void cambiarEstado(EstadoBatalla nuevo) {
+        this.estado = nuevo;
+        // acá después va el avisar(...) del Observer
     }
 
-    /**
-     * Una ronda completa (CU03, p. 10): dispara el humano y, si la flota enemiga
-     * no quedó hundida, responde la máquina. Para el usuario es una sola operación.
-     *
-     * TODO: validar que la batalla esté EN_COMBATE antes de dejar disparar.
-     */
-    public Ronda jugarRonda(int fila, int columna) throws BatallaNavalException {
+    public void jugarRonda(int fila, int columna) throws BatallaNavalException {
+        estado.jugarRonda(fila, columna);
+    }
+
+    protected void hacerJugarRonda(int fila, int columna) throws BatallaNavalException {
         Disparo disparoHumano = humano.disparar(maquina, fila, columna);
         Ronda ronda = new Ronda(rondas.size() + 1, disparoHumano);
         rondas.add(ronda);
-        // if (maquina.estaDerrotado()) {
-        // estado = EstadoBatalla.getGanada();
-        // return ronda; // la máquina no llega a disparar: disparoMaquina queda null
-        // }
-        // ronda.registrarDisparoMaquina(maquina.dispararSegunTactica(humano));
-        // if (humano.estaDerrotado()) {
-        // estado = EstadoBatalla.getPerdida();
-        // }
-        return ronda;
+        if (!maquina.estaDerrotado()) { // si el humano ganó, la máquina no dispara (p. 4)
+            ronda.registrarDisparoMaquina(maquina.dispararSegunTactica(humano));
+        }
+    }
+
+    protected boolean enemigoDerrotado() {
+        return maquina.estaDerrotado();
+    }
+
+    protected boolean humanoDerrotado() {
+        return humano.estaDerrotado();
     }
 
     public void validarFlotaPosicionada() throws BatallaNavalException {
@@ -154,5 +155,15 @@ public class Batalla {
 
     public int getNumeroRonda() {
         return this.rondas.size() + 1;
+    }
+
+    public List<Integer> getBajasEnemigas() {
+        List<Integer> bajas = new ArrayList<>();
+        for (Ronda ronda : rondas) {
+            if (ronda.humanoHundioBarco()) {
+                bajas.add(ronda.getTamanioHundidoPorHumano());
+            }
+        }
+        return bajas;
     }
 }

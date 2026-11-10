@@ -4,8 +4,8 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class EstadoGanada extends EstadoBatalla {
 
-    public EstadoGanada(Batalla batalla, String nombre) {
-        super(batalla, nombre);
+    public EstadoGanada(Batalla batalla) {
+       super(batalla, "Ganada");
 
     }
 
