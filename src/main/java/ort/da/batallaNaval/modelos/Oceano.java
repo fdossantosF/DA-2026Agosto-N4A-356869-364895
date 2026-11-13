@@ -132,12 +132,24 @@ public class Oceano {
         }
     }
 
-    //para mostrar siempre los barcos ubicados en la vista
+    // para mostrar siempre los barcos ubicados en la vista
     public List<Celda> getCeldasConBarco() {
         List<Celda> resultado = new ArrayList<>();
         for (int f = 0; f < filas; f++) {
             for (int c = 0; c < columnas; c++) {
                 if (celdas[f][c].tieneBarco()) {
+                    resultado.add(celdas[f][c]);
+                }
+            }
+        }
+        return resultado;
+    }
+
+    public List<Celda> getCeldasConBarcoSinDescubrir() {
+        List<Celda> resultado = new ArrayList<>();
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                if (celdas[f][c].tieneBarco() && !celdas[f][c].fueDisparada()) {
                     resultado.add(celdas[f][c]);
                 }
             }

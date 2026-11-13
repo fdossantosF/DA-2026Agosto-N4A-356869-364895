@@ -5,8 +5,9 @@ import java.util.List;
 
 import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
+import ort.da.batallaNaval.observador.Observable;
 
-public class Batalla {
+public class Batalla extends Observable {
 
     @Getter
     private String lugar;
@@ -17,6 +18,12 @@ public class Batalla {
     @Getter
     private List<Ronda> rondas = new ArrayList<>();
     private EstadoBatalla estado;
+
+    public enum Eventos {
+        CAMBIO_ESTADO,
+        RONDA_JUGADA,
+        BARCO_POSICIONADO
+    }
 
     // crearBatalla("Coral", 8, 8, 0, flota(0, 1, 0, 1, 0));
     public Batalla(String lugar, int filas, int columnas, TipoTactica tipoTactica) throws BatallaNavalException {
@@ -44,7 +51,7 @@ public class Batalla {
     // STATE
     public void cambiarEstado(EstadoBatalla nuevo) {
         this.estado = nuevo;
-        // acá después va el avisar(...) del Observer
+        avisar(Eventos.CAMBIO_ESTADO); // sirve para cu01
     }
 
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
@@ -55,9 +62,10 @@ public class Batalla {
         Disparo disparoHumano = humano.disparar(maquina, fila, columna);
         Ronda ronda = new Ronda(rondas.size() + 1, disparoHumano);
         rondas.add(ronda);
-        if (!maquina.estaDerrotado()) { // si el humano ganó, la máquina no dispara (p. 4)
+        if (!maquina.estaDerrotado()) { 
             ronda.registrarDisparoMaquina(maquina.dispararSegunTactica(humano));
         }
+        avisar(Eventos.RONDA_JUGADA);// sirve para cu03 Y CU01
     }
 
     protected boolean enemigoDerrotado() {
@@ -79,6 +87,7 @@ public class Batalla {
         }
         this.humano.agregarBarcos(tipo, cantidad);
         this.maquina.agregarBarcos(tipo, cantidad);
+        //avisar(Eventos.CAMBIO_ESTADO); // sirve para cu01
     }
 
     public Flota getFlotaHumano() {
@@ -99,6 +108,7 @@ public class Batalla {
 
     public void posicionarBarco(Barco barco, int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
         this.humano.posicionarBarco(barco, fila, columna, to);
+        avisar(Eventos.BARCO_POSICIONADO);
     }
 
     public void posicionarFlotaMaquina() throws BatallaNavalException {
@@ -165,5 +175,9 @@ public class Batalla {
             }
         }
         return bajas;
+    }
+
+    public List<Celda> getBarcosEnemigosSinDescubrir() {
+        return maquina.getCeldasConBarcoSinDescubrir();
     }
 }

@@ -23,5 +23,6 @@ public class EstadoPerdida extends EstadoBatalla {
     @Override
     public boolean esPerdida() {
         return true;
+        
     }
 }

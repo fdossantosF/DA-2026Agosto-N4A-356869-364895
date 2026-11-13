@@ -5,7 +5,7 @@ import ort.da.batallaNaval.excepciones.BatallaNavalException;
 public class EstadoEnCombate extends EstadoBatalla {
 
     public EstadoEnCombate(Batalla batalla) {
-        super(batalla, "Perdida");
+        super(batalla, "En combate");
 
     }
 

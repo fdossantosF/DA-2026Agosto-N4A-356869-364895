@@ -2,10 +2,11 @@ package ort.da.batallaNaval.modelos;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import ort.da.batallaNaval.observador.Observable;
+import ort.da.batallaNaval.observador.Observador;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
-public class Fachada {
+public class Fachada extends Observable implements Observador {
     private static Fachada instancia = null;
     private SistemaBatallas sb = new SistemaBatallas();
 
@@ -17,8 +18,11 @@ public class Fachada {
         return instancia;
     }
 
-    // el constructor tiene que ser privado para que no se pueda instanciar desde
-    // afuera
+    public enum Eventos {
+        CAMBIO_ESTADO, 
+        RONDA_JUGADA //integridades
+    }
+
     private Fachada() {
         sb = new SistemaBatallas();
     }
@@ -33,6 +37,7 @@ public class Fachada {
 
     public void agregarBatalla(Batalla batalla) throws BatallaNavalException {
         sb.agregarBatalla(batalla);
+        batalla.agregarObservador(this);
     }
 
     public List<Batalla> getBatallas() {
@@ -47,17 +52,19 @@ public class Fachada {
         return sb.getTipoTacticas();
     }
 
-
     public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
-        return sb.crearBatalla(lugar, filas, columnas, tt, cantidades);
+        Batalla batalla = sb.crearBatalla(lugar, filas, columnas, tt, cantidades);
+        batalla.agregarObservador(this);
+        avisar(Eventos.CAMBIO_ESTADO);
+        return batalla;
     }
 
-    public Batalla buscarBatalla(String lugar) throws BatallaNavalException{
+    public Batalla buscarBatalla(String lugar) throws BatallaNavalException {
         return sb.buscarBatalla(lugar);
     }
 
-    public List<TipoOrientacion> getOrientaciones(){    
+    public List<TipoOrientacion> getOrientaciones() {
         return sb.getOrientaciones();
     }
 
@@ -66,7 +73,7 @@ public class Fachada {
     }
 
     public List<TipoTactica> getTipoTacticas() {
-       return sb.getTipoTacticas();
+        return sb.getTipoTacticas();
     }
 
     public int getTotalGanadas() {
@@ -81,5 +88,14 @@ public class Fachada {
         return sb.getPorcentajeExito();
     }
 
-    
+    @Override
+    public void actualizar(Observable origen, Object evento) {
+        if (evento.equals(Batalla.Eventos.CAMBIO_ESTADO)) {
+            avisar(Fachada.Eventos.CAMBIO_ESTADO);
+        }
+        if(evento.equals(Batalla.Eventos.RONDA_JUGADA)){
+            avisar(Fachada.Eventos.RONDA_JUGADA);
+        }
+    }
+
 }

@@ -1,5 +1,6 @@
 package ort.da.batallaNaval.modelos;
 
+import java.util.List;
 import java.util.Random;
 
 import lombok.Getter;
@@ -23,7 +24,9 @@ public class JugadorMaquina {
         if (elegida == null) {
             throw new BatallaNavalException("No quedan celdas para disparar");
         }
-        return new Disparo(elegida);
+        Disparo disparo = new Disparo(elegida);
+        tactica.informarDisparo(disparo);
+        return disparo;
     }
 
     public boolean estaDerrotado() {
@@ -77,4 +80,9 @@ public class JugadorMaquina {
     public int getTamanioFlota() {
         return flota.getTamanioTotal();
     }
+
+    public List<Celda> getCeldasConBarcoSinDescubrir() {
+        return oceano.getCeldasConBarcoSinDescubrir();
+    }
+
 }

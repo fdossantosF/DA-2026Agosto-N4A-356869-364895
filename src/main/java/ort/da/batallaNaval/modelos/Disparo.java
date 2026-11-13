@@ -22,4 +22,8 @@ public class Disparo {
     public boolean hundioBarco() {
         return hundioBarco;
     }
+
+    public boolean fueImpacto() {
+        return celda.tieneBarco();
+    }
 }

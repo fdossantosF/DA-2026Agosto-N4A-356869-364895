@@ -10,26 +10,34 @@ public class BatallaSalaDto {
     @Getter
     private String lugar;
     @Getter
-    private String dimensiones;
+    private int ancho;
+    @Getter
+    private int alto;
     @Getter
     private String estado;
     @Getter
-    private String integridadPropia;
+    private int partesSanasPropias;
     @Getter
-    private String integridadEnemiga;
+    private int tamanioFlotaPropia;
+    @Getter
+    private int partesSanasEnemigas;
+    @Getter
+    private int tamanioFlotaEnemiga;
 
-    public BatallaSalaDto(Batalla b){
+    public BatallaSalaDto(Batalla b) {
         this.lugar = b.getLugar();
-        this.dimensiones = b.getAncho() + " x " + b.getAlto();
+        this.ancho = b.getAncho();
+        this.alto = b.getAlto();
         this.estado = b.getEstado();
-        this.integridadPropia = b.getPartesSanasPropias() + "/" + b.getTamanioFlotaPropia();
-        this.integridadEnemiga = b.getPartesSanasEnemigas() + "/" + b.getTamanioFlotaEnemiga();
-
+        this.partesSanasPropias = b.getPartesSanasPropias();
+        this.tamanioFlotaPropia = b.getTamanioFlotaPropia();
+        this.partesSanasEnemigas = b.getPartesSanasEnemigas();
+        this.tamanioFlotaEnemiga = b.getTamanioFlotaEnemiga();
     }
 
     public static List<BatallaSalaDto> lista(List<Batalla> batallas) {
         List<BatallaSalaDto> dtos = new ArrayList<>();
-        for(Batalla b:batallas){
+        for (Batalla b : batallas) {
             dtos.add(new BatallaSalaDto(b));
         }
         return dtos;
