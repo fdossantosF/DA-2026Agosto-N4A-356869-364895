@@ -639,3 +639,886 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Presentación común de las pantallas ---------- */
+body {
+    color: #233449;
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(84, 132, 170, 0.34), transparent 58%),
+        linear-gradient(180deg, #0b1d33 0%, #142b45 48%, #1b3352 100%);
+    background-attachment: fixed;
+}
+
+.encabezado {
+    position: relative;
+    min-height: 82px;
+    padding: 12px clamp(18px, 4vw, 56px);
+    background: linear-gradient(105deg, rgba(7, 19, 32, 0.98), rgba(17, 39, 59, 0.98));
+    border-bottom: 1px solid rgba(205, 220, 232, 0.38);
+    color: #e8edf1;
+    letter-spacing: 0.16em;
+}
+
+.lema {
+    gap: 20px;
+    color: #d3dce4;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+}
+
+.ancla {
+    color: #f2f4f4;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.lema-derecha {
+    position: relative;
+    width: 150px;
+    padding: 0 0 8px;
+    color: #b7c5d2;
+    font-size: 0.64rem;
+    line-height: 1.55;
+    letter-spacing: 0.22em;
+    text-align: center;
+}
+
+.lema-derecha::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: rgba(195, 211, 224, 0.55);
+    content: "";
+}
+
+.lema-derecha::before {
+    position: absolute;
+    right: -56px;
+    bottom: -7px;
+    color: rgba(198, 215, 228, 0.72);
+    content: "🚢";
+    font-size: 2rem;
+    letter-spacing: 0;
+}
+
+.contenedor {
+    width: min(100% - 32px, 1500px);
+    max-width: 1500px;
+    padding: 20px 0 10px;
+}
+
+.tarjeta {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: 9px;
+    background: #f3f1ea;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+}
+
+.titulo,
+.panel h2,
+.pie {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.titulo {
+    color: #14243b;
+}
+
+.icono-titulo {
+    color: #14243b;
+}
+
+.panel {
+    border-color: #deded9;
+    border-radius: 7px;
+    background: #faf9f5;
+}
+
+.panel h2 {
+    color: #14243b;
+}
+
+.panel-encabezado {
+    border-bottom-color: #e5e4de;
+}
+
+.mensajes {
+    border-color: #e3b2ae;
+    border-radius: 5px;
+    background: #f7dddd;
+    color: #8d2925;
+}
+
+.pie {
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    margin: 22px auto 0;
+    padding: 0 24px 12px;
+    color: #bdc9d4;
+    font-size: 0.95rem;
+}
+
+.pie::after {
+    position: absolute;
+    right: 25%;
+    bottom: 0;
+    left: 25%;
+    height: 1px;
+    background: rgba(194, 210, 224, 0.6);
+    content: "";
+}
+
+.boton-continuar,
+.boton-nueva-batalla {
+    border-radius: 5px;
+    background: #2f6b46;
+    box-shadow: 0 3px 8px rgba(27, 73, 48, 0.22);
+}
+
+.boton-continuar:hover,
+.boton-nueva-batalla:hover {
+    background: #285d3d;
+}
+
+/* ---------- Encabezado de sala ---------- */
+.lema-sala {
+    align-items: center;
+}
+
+.sala-marca {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sala-marca-titulo {
+    color: #f0eee7;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 3vw, 2.45rem);
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-shadow: 1px 1px 0 #85909a, 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.sala-marca-lema {
+    color: #b9c5cf;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+}
+
+/* ---------- Sala de operaciones ---------- */
+.sala-tarjeta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(205px, 0.9fr);
+    gap: 10px;
+    padding: 14px;
+}
+
+.sala-titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.sala-tarjeta > .indicadores {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+    gap: 10px;
+    margin: 0;
+}
+
+.sala-tarjeta > .acciones {
+    grid-column: 4;
+    grid-row: 1;
+    align-items: stretch;
+    margin: 0;
+}
+
+.sala-tarjeta > .mensajes,
+.sala-tarjeta > .tabla-contenedor {
+    grid-column: 1 / -1;
+}
+
+.sala-tarjeta > .mensajes {
+    grid-row: 2;
+    margin: 0;
+}
+
+.sala-tarjeta > .tabla-contenedor {
+    grid-row: 3;
+    border-color: #d8d9d6;
+    border-radius: 6px;
+    background: #faf9f5;
+}
+
+.sala-tarjeta > .tabla-contenedor::before {
+    display: block;
+    padding: 3px 8px 8px;
+    color: #14243b;
+    content: "☸ Listado de batallas";
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.sala-tarjeta .indicador {
+    min-height: 82px;
+    padding: 12px 16px;
+    border-color: #d9dad6;
+    border-radius: 6px;
+    background: #f7f6f1;
+    box-shadow: none;
+}
+
+.sala-tarjeta .indicador h2 {
+    margin-bottom: 2px;
+    color: #354354;
+    font-size: 0.8rem;
+}
+
+.sala-tarjeta .indicador p {
+    font-size: 1.75rem;
+}
+
+.sala-tarjeta .indicador:nth-child(1) p {
+    color: #34704b;
+}
+
+.sala-tarjeta .indicador:nth-child(2) p {
+    color: #b52e35;
+}
+
+.sala-tarjeta .indicador:nth-child(3) p {
+    color: #2a6596;
+}
+
+.sala-tarjeta .indicador-icono {
+    color: #24364a;
+    font-size: 1.8rem;
+}
+
+.sala-tarjeta .boton-nueva-batalla {
+    width: 100%;
+    height: 100%;
+    min-height: 70px;
+    padding: 12px 18px;
+    font-size: 1.05rem;
+}
+
+.sala-tarjeta .boton-nueva-batalla::before {
+    margin-right: 9px;
+    content: "+";
+    font-size: 1.6rem;
+    vertical-align: -1px;
+}
+
+.tabla-batallas {
+    min-width: 880px;
+    color: #253346;
+    background: #faf9f5;
+}
+
+.tabla-batallas th {
+    padding: 10px 12px;
+    background: #1e3550;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.tabla-batallas td {
+    padding: 8px 12px;
+    border-right: 1px solid #e0e0dc;
+    border-bottom: 1px solid #d9dad6;
+}
+
+.tabla-batallas tbody tr:nth-child(even) {
+    background: #f0efea;
+}
+
+.estado-batalla {
+    min-width: 84px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.estado-preparacion,
+.estado-desconocido {
+    background: #e2e2e2;
+    color: #38424d;
+}
+
+.estado-combate {
+    background: #f3e0b0;
+    color: #493a16;
+}
+
+.estado-ganada {
+    background: #cfe6d2;
+    color: #285a39;
+}
+
+.estado-perdida {
+    background: #f2c9c9;
+    color: #852d32;
+}
+
+.boton-entrar {
+    min-width: 92px;
+    padding: 7px 12px;
+    border: 1px solid #244e75;
+    border-radius: 4px;
+    background: #2a5f93;
+    color: #fff;
+}
+
+.boton-entrar:hover {
+    background: #214e7b;
+}
+
+.boton-entrar::after {
+    margin-left: 10px;
+    content: "›";
+    font-size: 1.15rem;
+}
+
+/* ---------- Preparar batalla ---------- */
+.volver {
+    margin-bottom: 12px;
+    color: #1f5f99;
+    font-size: 0.84rem;
+}
+
+.paneles {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1.3fr);
+    gap: 9px;
+}
+
+.paneles > .panel {
+    padding: 14px;
+}
+
+.paneles .panel-encabezado {
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.paneles .panel-icono {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+    border-radius: 4px;
+    background: #e1e8ec;
+    font-size: 1.65rem;
+}
+
+.paneles .panel h2 {
+    font-size: 1.2rem;
+}
+
+.paneles .panel-encabezado p {
+    font-size: 0.78rem;
+}
+
+.paneles .panel label {
+    margin: 10px 0 5px;
+    color: #24344a;
+}
+
+.paneles .panel input,
+.paneles .panel select {
+    padding: 9px 10px;
+    border-color: #c8cbd0;
+    border-radius: 5px;
+}
+
+.flota th {
+    background: #1e3550;
+}
+
+.flota td {
+    border-bottom-color: #dedfdd;
+}
+
+.flota tbody tr:nth-child(even) {
+    background: #f1f0eb;
+}
+
+.nota {
+    border-color: #c5dcea;
+    border-radius: 5px;
+    background: #dcebf4;
+    color: #24577d;
+}
+
+.nota-icono {
+    background: #286994;
+}
+
+.preparar-batalla .acciones,
+body:has(#continuar) .acciones {
+    margin-top: 12px;
+}
+
+body:has(#continuar) .boton-continuar {
+    min-width: 176px;
+    border-radius: 5px;
+}
+
+/* ---------- Desplegar flota ---------- */
+.desplegar-contenedor {
+    max-width: 1500px;
+}
+
+.desplegar-tarjeta {
+    padding: 14px;
+}
+
+.desplegar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(270px, 0.72fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.desplegar-principal {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #deded9;
+    border-radius: 6px;
+    background: #f8f7f2;
+}
+
+.desplegar-principal > .boton-volver-sala {
+    margin-bottom: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1f5f99;
+    font-size: 0.84rem;
+    text-align: left;
+}
+
+.desplegar-principal > .titulo {
+    margin-bottom: 6px;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.desplegar-lugar {
+    margin: 0 0 10px;
+    padding-left: 44px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+}
+
+.desplegar-lugar span {
+    font-size: 1rem;
+}
+
+.desplegar-principal > .mensajes {
+    margin-bottom: 8px;
+}
+
+.desplegar-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.desplegar-lateral .panel {
+    padding: 11px;
+}
+
+.desplegar-lateral .panel-encabezado {
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+}
+
+.desplegar-lateral .panel-icono {
+    font-size: 1.5rem;
+}
+
+.desplegar-lateral .panel h2 {
+    font-size: 1.08rem;
+}
+
+.desplegar-lateral .panel-encabezado p {
+    display: none;
+}
+
+.lista-barcos {
+    display: block;
+    counter-reset: barco;
+}
+
+.lista-barcos li {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 4px 8px;
+    border: 0;
+    border-bottom: 1px solid #e1e1dc;
+    border-radius: 0;
+    background: transparent;
+    counter-increment: barco;
+    font-size: 0.84rem;
+}
+
+.lista-barcos li::before {
+    color: #5b6977;
+    content: counter(barco);
+    text-align: center;
+}
+
+.lista-barcos .barco-seleccionado {
+    border-radius: 4px;
+    background: #cce4f6;
+    color: #18334c;
+    box-shadow: none;
+}
+
+.lista-barcos .barcos-completos {
+    display: block;
+    padding: 10px;
+    border-radius: 4px;
+    background: #e4efe5;
+}
+
+.lista-barcos .barcos-completos::before {
+    content: none;
+}
+
+.opciones-orientacion {
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.leyenda-accion {
+    min-height: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #c5dcea;
+    border-radius: 5px;
+    background: #dcebf4;
+    color: #24577d;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.leyenda-accion::before {
+    margin-right: 9px;
+    color: #fff;
+    content: "i";
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    border-radius: 50%;
+    background: #286994;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+}
+
+.desplegar-lateral > .boton-continuar {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 5px;
+}
+
+.tablero-despliegue {
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #deded9;
+    border-radius: 5px;
+    background: #faf9f5;
+}
+
+#tablero {
+    max-width: 100%;
+    margin: 0 auto;
+    background: #faf9f5;
+}
+
+/* ---------- Librar batalla ---------- */
+.librar-tarjeta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+}
+
+.librar-tarjeta > .titulo {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.librar-tarjeta > .indicadores-batalla {
+    display: contents;
+}
+
+.librar-tarjeta .indicador-batalla {
+    min-height: 58px;
+    padding: 6px 16px;
+    border: 0;
+    border-left: 1px solid #d5d7d6;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.librar-tarjeta .indicador-batalla:first-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.librar-tarjeta .indicador-batalla:last-child {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.librar-tarjeta .indicador-batalla h2 {
+    margin-bottom: 3px;
+    color: #26364a;
+}
+
+.librar-tarjeta .indicador-batalla p {
+    font-size: 1.15rem;
+}
+
+.librar-tarjeta .estado-partida {
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+}
+
+.librar-tarjeta .estado-partida.estado-combate {
+    background: #2f8a58;
+    color: #fff;
+}
+
+.librar-tarjeta > .mensajes,
+.librar-tarjeta > .tablero-librar,
+.librar-tarjeta > .acciones-librar {
+    grid-column: 1 / -1;
+}
+
+.librar-tarjeta > .mensajes {
+    grid-row: 2;
+    margin: 0;
+}
+
+.tablero-librar {
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px;
+    border: 1px solid #deded9;
+    border-radius: 6px;
+    background: #faf9f5;
+}
+
+.tablero-librar #tablero {
+    max-width: 100%;
+    margin: 0 auto;
+    background: #faf9f5;
+}
+
+.acciones-librar {
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.acciones-librar .boton-volver-sala {
+    border-color: #b9c0c6;
+    border-radius: 5px;
+    background: #f8f7f3;
+    color: #24364a;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+@media (max-width: 900px) {
+    .sala-tarjeta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sala-tarjeta > .indicadores {
+        grid-column: 1 / -1;
+    }
+
+    .sala-tarjeta > .acciones {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .sala-tarjeta > .mensajes {
+        grid-row: 3;
+    }
+
+    .sala-tarjeta > .tabla-contenedor {
+        grid-row: 4;
+    }
+
+    .sala-tarjeta > .acciones .boton-nueva-batalla {
+        min-height: 58px;
+    }
+
+    .desplegar-layout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.8fr);
+    }
+
+    .librar-tarjeta {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .librar-tarjeta .indicador-batalla:first-child {
+        grid-column: 1;
+        grid-row: 2;
+        border-left: 0;
+    }
+
+    .librar-tarjeta .indicador-batalla:last-child {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .librar-tarjeta > .mensajes {
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 700px) {
+    .encabezado {
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .lema {
+        gap: 10px;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+    }
+
+    .ancla {
+        font-size: 2.2rem;
+    }
+
+    .lema-derecha {
+        width: 105px;
+        font-size: 0.54rem;
+    }
+
+    .lema-derecha::before {
+        display: none;
+    }
+
+    .sala-marca-titulo {
+        font-size: 1.2rem;
+    }
+
+    .sala-marca-lema {
+        font-size: 0.55rem;
+    }
+
+    .contenedor {
+        width: min(100% - 20px, 1500px);
+        padding-top: 12px;
+    }
+
+    .tarjeta,
+    .sala-tarjeta,
+    .desplegar-tarjeta {
+        padding: 12px;
+    }
+
+    .sala-tarjeta {
+        grid-template-columns: 1fr;
+    }
+
+    .sala-tarjeta > .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .sala-tarjeta > .acciones,
+    .sala-tarjeta > .mensajes,
+    .sala-tarjeta > .tabla-contenedor {
+        grid-column: 1;
+    }
+
+    .sala-tarjeta > .acciones {
+        grid-row: 2;
+    }
+
+    .sala-tarjeta > .mensajes {
+        grid-row: 3;
+    }
+
+    .sala-tarjeta > .tabla-contenedor {
+        grid-row: 4;
+    }
+
+    .paneles {
+        grid-template-columns: 1fr;
+    }
+
+    .desplegar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .desplegar-principal {
+        padding: 8px;
+    }
+
+    .desplegar-lateral {
+        grid-row: 1;
+    }
+
+    .desplegar-lugar {
+        padding-left: 0;
+    }
+
+    .librar-tarjeta {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .librar-tarjeta > .titulo {
+        grid-column: 1 / -1;
+    }
+
+    .librar-tarjeta .indicador-batalla:first-child {
+        grid-column: 1;
+        grid-row: 2;
+        padding-left: 0;
+    }
+
+    .librar-tarjeta .indicador-batalla:last-child {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .librar-tarjeta > .mensajes {
+        grid-row: 3;
+    }
+
+    .pie {
+        margin-top: 14px;
+    }
+}

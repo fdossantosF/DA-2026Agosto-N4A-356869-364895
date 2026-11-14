@@ -47,7 +47,7 @@ public class Fachada extends Observable implements Observador {
         return sb.getTiposDeBarco();
     }
 
-    public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,
+    public Batalla crearBatalla(String lugar, Integer filas, Integer columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
         Batalla batalla = sb.crearBatalla(lugar, filas, columnas, tt, cantidades);
         batalla.agregarObservador(this);

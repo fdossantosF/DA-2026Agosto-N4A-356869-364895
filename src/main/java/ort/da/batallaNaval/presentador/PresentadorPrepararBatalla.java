@@ -32,8 +32,8 @@ public class PresentadorPrepararBatalla {
     }
 
     @PostMapping("/prepararNuevaBatalla")
-    public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas,
-            @RequestParam int columnas, @RequestParam int posTactica,
+    public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam(required = false) Integer filas,
+            @RequestParam(required = false) Integer columnas, @RequestParam int posTactica,
             @RequestParam List<Integer> cantidades, HttpSession session) throws BatallaNavalException {
 
         TipoTactica tt = tacticas.get(posTactica);
@@ -49,7 +49,7 @@ public class PresentadorPrepararBatalla {
     }
 
     // COMMANDS
-    private Command irADesplegarFlota() {
+    private Command irADesplegarFlota(){
         return new Command("desplegarFlota", "desplegarFlota.html");
 
     }

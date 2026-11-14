@@ -17,48 +17,49 @@
 
     <main class="contenedor desplegar-contenedor">
         <section class="tarjeta desplegar-tarjeta">
-            <h1 class="titulo"><span class="icono-titulo">☸</span> Desplegando la Flota</h1>
-            <p class="desplegar-lugar">Lugar de combate: <span id="tituloBusqueda"></span></p>
-
-            <div class="paneles-despliegue">
-                <section class="panel">
-                    <div class="panel-encabezado">
-                        <span class="panel-icono" aria-hidden="true">🚢</span>
-                        <div>
-                            <h2>Barcos disponibles</h2>
-                            <p>Se posicionan en el orden indicado.</p>
-                        </div>
+            <div class="desplegar-layout">
+                <section class="desplegar-principal">
+                    <button type="button" id="volver" class="boton-volver-sala">‹ Volver a la sala de operaciones</button>
+                    <h1 class="titulo"><span class="icono-titulo">☸</span> Desplegando la Flota</h1>
+                    <p class="desplegar-lugar">Lugar de combate: <span id="tituloBusqueda"></span></p>
+                    <div id="mensajes" class="mensajes oculto" role="alert" aria-live="polite"></div>
+                    <div class="tablero-despliegue">
+                        <div id="tablero"></div>
                     </div>
-                    <ul id="flotaHumano" class="lista-barcos"></ul>
                 </section>
 
-                <section class="panel">
-                    <div class="panel-encabezado">
-                        <span class="panel-icono" aria-hidden="true">🧭</span>
-                        <div>
-                            <h2>Orientación</h2>
-                            <p>Seleccione cómo ubicar el próximo barco.</p>
+                <aside class="desplegar-lateral">
+                    <section class="panel">
+                        <div class="panel-encabezado">
+                            <span class="panel-icono" aria-hidden="true">🚢</span>
+                            <div>
+                                <h2>Barcos disponibles</h2>
+                                <p>Se posicionan en el orden indicado.</p>
+                            </div>
                         </div>
-                    </div>
-                    <fieldset id="orientaciones" class="opciones-orientacion">
-                        <legend class="solo-lectura">Orientación del barco</legend>
-                    </fieldset>
-                </section>
-            </div>
+                        <ul id="flotaHumano" class="lista-barcos"></ul>
+                    </section>
 
-            <p id="leyendaAccion" class="leyenda-accion" aria-live="polite"></p>
-            <div id="mensajes" class="mensajes oculto" role="alert" aria-live="polite"></div>
-            <div class="tablero-despliegue">
-                <div id="tablero"></div>
-            </div>
+                    <section class="panel">
+                        <div class="panel-encabezado">
+                            <span class="panel-icono" aria-hidden="true">🧭</span>
+                            <div>
+                                <h2>Orientación</h2>
+                                <p>Seleccione cómo ubicar el próximo barco.</p>
+                            </div>
+                        </div>
+                        <fieldset id="orientaciones" class="opciones-orientacion">
+                            <legend class="solo-lectura">Orientación del barco</legend>
+                        </fieldset>
+                    </section>
 
-            <div class="acciones acciones-despliegue">
-                <button type="button" id="volver" class="boton-volver-sala">‹ Volver a la sala de operaciones</button>
-                <button type="button" id="librarBatalla" class="boton-continuar">Librar batalla ›</button>
+                    <p id="leyendaAccion" class="leyenda-accion" aria-live="polite"></p>
+                    <button type="button" id="librarBatalla" class="boton-continuar">Librar batalla ›</button>
+                </aside>
             </div>
         </section>
 
-        <p class="pie">Grandes mares forjan grandes estrategias.</p>
+        <p class="pie">Grandes mares forjan grandes estrategas.</p>
     </main>
 
     <script type="module">

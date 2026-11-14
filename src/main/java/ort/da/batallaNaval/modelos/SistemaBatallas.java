@@ -96,8 +96,12 @@ public class SistemaBatallas {
      * muestra
      * los tipos en el mismo orden en que los devuelve getTiposDeBarco().
      */
-    public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,
+    public Batalla crearBatalla(String lugar, Integer filas, Integer columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
+        if (filas == null || columnas == null) {
+            throw new BatallaNavalException("Debe indicar el tamaño del océano");
+        }
+
         if (lugar == null || lugar.trim().isEmpty()) {
             lugar = generarLugarAleatorio();
         }
@@ -105,6 +109,7 @@ public class SistemaBatallas {
         if (cantidades.size() != tiposDeBarco.size() || cantidades.contains(null)) {
             throw new BatallaNavalException("Debe indicar una cantidad para cada tipo de barco");
         }
+
         Batalla batalla = new Batalla(lugar, filas, columnas, tt);
         for (int i = 0; i < tiposDeBarco.size(); i++) {
             batalla.agregarBarcos(tiposDeBarco.get(i), cantidades.get(i));
