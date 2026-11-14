@@ -102,7 +102,7 @@ public class SistemaBatallas {
             lugar = generarLugarAleatorio();
         }
         validarLugarLibre(lugar);
-        if (cantidades.size() != tiposDeBarco.size()) {
+        if (cantidades.size() != tiposDeBarco.size() || cantidades.contains(null)) {
             throw new BatallaNavalException("Debe indicar una cantidad para cada tipo de barco");
         }
         Batalla batalla = new Batalla(lugar, filas, columnas, tt);
@@ -146,11 +146,11 @@ public class SistemaBatallas {
         return perdidas;
     }
 
-    public int getPorcentajeExito(){
-        if(batallas.isEmpty()){
+    public int getPorcentajeExito() {
+        if (batallas.isEmpty()) {
             return 0;
-        } 
+        }
 
-        return (getTotalGanadas()*100)/batallas.size();
+        return (getTotalGanadas() * 100) / batallas.size();
     }
 }

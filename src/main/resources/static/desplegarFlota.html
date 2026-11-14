@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desplegando la Flota</title>
+    <link rel="stylesheet" href="/prepararBatalla.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="lema">
+            <span class="ancla">⚓</span>
+            <span>SUPERVISA. PLANIFICA. COMBATE.</span>
+        </div>
+        <div class="lema-derecha">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+    </header>
+
+    <main class="contenedor desplegar-contenedor">
+        <section class="tarjeta desplegar-tarjeta">
+            <h1 class="titulo"><span class="icono-titulo">☸</span> Desplegando la Flota</h1>
+            <p class="desplegar-lugar">Lugar de combate: <span id="tituloBusqueda"></span></p>
+
+            <div class="paneles-despliegue">
+                <section class="panel">
+                    <div class="panel-encabezado">
+                        <span class="panel-icono" aria-hidden="true">🚢</span>
+                        <div>
+                            <h2>Barcos disponibles</h2>
+                            <p>Se posicionan en el orden indicado.</p>
+                        </div>
+                    </div>
+                    <ul id="flotaHumano" class="lista-barcos"></ul>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-encabezado">
+                        <span class="panel-icono" aria-hidden="true">🧭</span>
+                        <div>
+                            <h2>Orientación</h2>
+                            <p>Seleccione cómo ubicar el próximo barco.</p>
+                        </div>
+                    </div>
+                    <fieldset id="orientaciones" class="opciones-orientacion">
+                        <legend class="solo-lectura">Orientación del barco</legend>
+                    </fieldset>
+                </section>
+            </div>
+
+            <p id="leyendaAccion" class="leyenda-accion" aria-live="polite"></p>
+            <div id="mensajes" class="mensajes oculto" role="alert" aria-live="polite"></div>
+            <div class="tablero-despliegue">
+                <div id="tablero"></div>
+            </div>
+
+            <div class="acciones acciones-despliegue">
+                <button type="button" id="volver" class="boton-volver-sala">‹ Volver a la sala de operaciones</button>
+                <button type="button" id="librarBatalla" class="boton-continuar">Librar batalla ›</button>
+            </div>
+        </section>
+
+        <p class="pie">Grandes mares forjan grandes estrategias.</p>
+    </main>
+
+    <script type="module">
+        import CommandDispatcher from '/CommandDispatcher.js';
+        //Obs Paso 1: el import de SSECommandDispatcher (arriba).
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
+        import BattleShipBoard from '/BattleShipBoard.js';
+
+        const mensajes = document.getElementById('mensajes');
+        const listaBarcos = document.getElementById('flotaHumano');
+        const opcionesOrientacion = document.getElementById('orientaciones');
+        const leyendaAccion = document.getElementById('leyendaAccion');
+        let barcosDisponibles = [];
+        let orientacionesDisponibles = [];
+        let orientacionActual = null;
+
+        function mostrarMensaje(mensaje) {
+            mensajes.textContent = mensaje ?? '';
+            mensajes.classList.toggle('oculto', !mensaje);
+        }
+
+        function limpiarMensaje() {
+            mensajes.textContent = '';
+            mensajes.classList.add('oculto');
+        }
+
+        function actualizarLeyenda() {
+            if (barcosDisponibles.length === 0) {
+                leyendaAccion.textContent = 'Batalla preparada';
+                return;
+            }
+
+            if (!orientacionActual) {
+                leyendaAccion.textContent = '';
+                return;
+            }
+
+            leyendaAccion.textContent =
+                `Posicione su ${barcosDisponibles[0].nombre.toLocaleLowerCase('es')} ` +
+                `en forma ${orientacionActual.tipo.toLocaleLowerCase('es')}`;
+        }
+
+        const tablero = new BattleShipBoard(
+            document.getElementById('tablero'),
+            CommandDispatcher,
+            { anchoMaximo: 1000, altoMaximo: 500 }
+        );
+
+        const vista = CommandDispatcher.registerView('DesplegarFlota', {
+            urlInicio: '/desplegarFlota/vistaConectada',
+            urlCierre: '/desplegarFlota/vistaDesconectada',
+            onError: (status, texto) => mostrarMensaje(texto || `Error de comunicación (${status}).`),
+            onException: (mensaje) => mostrarMensaje(mensaje)
+        });
+
+        //Obs Paso 2: después de registerView, la constante con la URL.
+        const URL_SSE = '/desplegarFlota/registrarSSE';
+
+        vista.handler('tituloBusqueda', (lugar) => {
+            document.getElementById('tituloBusqueda').textContent = lugar;
+        });
+
+        vista.handler('flotaHumano', (barcos) => {
+            barcosDisponibles = barcos;
+            listaBarcos.replaceChildren();
+
+            if (barcos.length === 0) {
+                const elemento = document.createElement('li');
+                elemento.textContent = 'Todos los barcos están posicionados';
+                elemento.className = 'barcos-completos';
+                listaBarcos.appendChild(elemento);
+            } else {
+                barcos.forEach((barco, indice) => {
+                    const elemento = document.createElement('li');
+                    elemento.textContent = barco.nombre;
+                    if (indice === 0) {
+                        elemento.classList.add('barco-seleccionado');
+                    }
+                    listaBarcos.appendChild(elemento);
+                });
+            }
+
+            actualizarLeyenda();
+        });
+
+        vista.handler('orientaciones', (orientaciones) => {
+            orientacionesDisponibles = orientaciones;
+            opcionesOrientacion.replaceChildren();
+
+            orientaciones.forEach((orientacion, indice) => {
+                const etiqueta = document.createElement('label');
+                etiqueta.className = 'opcion-orientacion';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'orientacion';
+                radio.value = indice;
+                radio.checked = orientacion.tipo === 'HORIZONTAL';
+                radio.addEventListener('change', () => {
+                    if (radio.checked) {
+                        limpiarMensaje();
+                        CommandDispatcher.submit('/desplegarFlota/seleccionarOrientacion', {
+                            posOrientacion: indice
+                        });
+                    }
+                });
+
+                const texto = document.createElement('span');
+                texto.textContent = orientacion.tipo.charAt(0) +
+                    orientacion.tipo.slice(1).toLocaleLowerCase('es');
+                etiqueta.append(radio, texto);
+                opcionesOrientacion.appendChild(etiqueta);
+            });
+
+            const indiceSeleccionado = orientacionesDisponibles.findIndex(
+                (orientacion) => orientacion.tipo === 'HORIZONTAL'
+            );
+            if (indiceSeleccionado !== -1) {
+                limpiarMensaje();
+                CommandDispatcher.submit('/desplegarFlota/seleccionarOrientacion', {
+                    posOrientacion: indiceSeleccionado
+                });
+            }
+        });
+
+        vista.handler('orientacionActual', (orientacion) => {
+            orientacionActual = orientacion;
+            actualizarLeyenda();
+        });
+
+        vista.handler('barcosPropios', (barcos) => {
+            barcos.forEach((barco) => tablero.mostrarAguasPropias(barco));
+        });
+
+        vista.handler('librarBatalla', (url) => {
+            window.location.href = url;
+        });
+
+        vista.handler('salaOperaciones', (url) => {
+            window.location.href = url;
+        });
+
+        document.getElementById('librarBatalla').addEventListener('click', () => {
+            limpiarMensaje();
+            CommandDispatcher.submit('/desplegarFlota/librarBatalla', {});
+        });
+
+        document.getElementById('volver').addEventListener('click', () => {
+            CommandDispatcher.submit('/desplegarFlota/volver', {});
+        });
+
+        CommandDispatcher.startView(vista);
+        //Obs Paso 3: después de startView (una sola vez), conectar pasándole también la función cerrar.
+        const sseConnection = new SSECommandDispatcher(URL_SSE, CommandDispatcher, cerrar);
+
+        //Obs Paso 4: la función cerrar, que se ejecuta si el servidor cierra la conexión.
+        function cerrar() {
+            mensajes.textContent = 'Se ha cerrado la aplicación en esta ventana ';
+            mensajes.classList.remove('oculto');
+
+            const botonReabrir = document.createElement('button');
+            botonReabrir.type = 'button';
+            botonReabrir.textContent = 'Volver a abrir';
+            botonReabrir.addEventListener('click', () => window.location.reload());
+            mensajes.appendChild(botonReabrir);
+        }
+    </script>
+</body>
+</html>

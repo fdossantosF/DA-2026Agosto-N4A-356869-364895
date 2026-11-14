@@ -17,7 +17,7 @@
 
     <main class="contenedor">
         <section class="tarjeta">
-            <a href="salaDeOperaciones.html" class="volver">‹ Volver a la sala de operaciones</a>
+            <a href="index.html" class="volver">‹ Volver a la sala de operaciones</a>
 
             <h1 class="titulo"><span class="icono-titulo">☸</span> Preparar una nueva batalla</h1>
             <p class="subtitulo">Configura el escenario, tu flota y la táctica del oponente. Luego podrás desplegar tus barcos en el tablero.</p>
@@ -87,7 +87,7 @@
     </main>
 
     <script type="module">
-        import CommandDispatcher from './CommandDispatcher.js';
+        import CommandDispatcher from '/CommandDispatcher.js';
 
         const mensajes = document.getElementById('mensajes');
         const selectTactica = document.getElementById('tactica');
@@ -105,14 +105,15 @@
 
         const vista = CommandDispatcher.registerView('PrepararBatalla', {
             urlInicio: '/prepararBatalla/vistaConectada',
+            onError: (status, texto) => mostrarMensaje(`Error ${status}: ${texto}`),
             onException: (msg) => mostrarMensaje(msg)
         });
 
         vista.handler('tacticas', (tacticas) => {
             selectTactica.innerHTML = '';
-            tacticas.forEach(t => {
+            tacticas.forEach((t, i) => {
                 const opcion = document.createElement('option');
-                opcion.value = t.nombre;
+                opcion.value = i;
                 opcion.textContent = t.nombre;
                 selectTactica.appendChild(opcion);
             });
@@ -143,7 +144,7 @@
             });
         });
 
-        vista.handler('batallaCreada', (url) => {
+        vista.handler('desplegarFlota', (url) => {
             window.location.href = url;
         });
 
@@ -154,7 +155,7 @@
                 .join(',');
             CommandDispatcher.submit('/prepararBatalla/prepararNuevaBatalla', {
                 lugar: document.getElementById('lugar').value,
-                tactica: selectTactica.value,
+                posTactica: selectTactica.value,
                 filas: document.getElementById('filas').value,
                 columnas: document.getElementById('columnas').value,
                 cantidades: cantidades

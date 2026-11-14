@@ -84,7 +84,7 @@ public class PresentadorDesplegarFlota implements Observador {
 
     @PostMapping("/vistaDesconectada")
     public void vistaDesconectada() {
-        f.quitarObservador(this);
+        batalla.quitarObservador(this);
     }
 
     // COMMANDS

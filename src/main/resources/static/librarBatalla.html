@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librar batalla</title>
+    <link rel="stylesheet" href="/prepararBatalla.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="lema">
+            <span class="ancla">⚓</span>
+            <span>SUPERVISA. PLANIFICA. COMBATE.</span>
+        </div>
+        <div class="lema-derecha">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+    </header>
+
+    <main class="contenedor librar-contenedor">
+        <section class="tarjeta librar-tarjeta">
+            <h1 class="titulo"><span class="icono-titulo">☸</span> <span id="lugarBatalla"></span></h1>
+
+            <section class="indicadores indicadores-batalla" aria-label="Estado de la batalla">
+                <article class="indicador indicador-batalla">
+                    <div>
+                        <h2>Ronda</h2>
+                        <p id="numeroRonda">0</p>
+                    </div>
+                </article>
+                <article class="indicador indicador-batalla">
+                    <div>
+                        <h2>Estado</h2>
+                        <p><span id="estadoBatalla" class="estado-partida estado-desconocido"></span></p>
+                    </div>
+                </article>
+            </section>
+
+            <div id="mensajes" class="mensajes oculto" role="alert" aria-live="polite"></div>
+            <div class="tablero-librar">
+                <div id="tablero"></div>
+            </div>
+
+            <div class="acciones acciones-librar">
+                <button type="button" id="volver" class="boton-volver-sala">‹ Volver a la sala de operaciones</button>
+            </div>
+        </section>
+
+        <p class="pie">Grandes mares forjan grandes estrategias.</p>
+    </main>
+
+    <script type="module">
+        import CommandDispatcher from '/CommandDispatcher.js';
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
+        import BattleShipBoard from '/BattleShipBoard.js';
+
+        const mensajes = document.getElementById('mensajes');
+
+        function mostrarMensaje(mensaje) {
+            mensajes.textContent = mensaje ?? '';
+            mensajes.classList.toggle('oculto', !mensaje);
+        }
+
+        const tablero = new BattleShipBoard(
+            document.getElementById('tablero'),
+            CommandDispatcher,
+            { anchoMaximo: 1000, altoMaximo: 500 }
+        );
+
+        const vista = CommandDispatcher.registerView('LibrarBatalla', {
+            urlInicio: '/librarBatalla/vistaConectada',
+            urlCierre: '/librarBatalla/vistaDesconectada',
+            onError: (status, texto) => mostrarMensaje(texto || `Error de comunicación (${status}).`),
+            onException: (mensaje) => mostrarMensaje(mensaje)
+        });
+
+        vista.handler('lugarBatalla', (lugar) => {
+            document.getElementById('lugarBatalla').textContent = lugar;
+        });
+
+        vista.handler('numeroRonda', (ronda) => {
+            document.getElementById('numeroRonda').textContent = ronda;
+        });
+
+        vista.handler('estadoBatalla', (estado) => {
+            const etiqueta = document.getElementById('estadoBatalla');
+            etiqueta.textContent = estado;
+            etiqueta.className = 'estado-partida';
+
+            switch (estado) {
+                case 'En combate':
+                    etiqueta.classList.add('estado-combate');
+                    break;
+                case 'Ganada':
+                    etiqueta.classList.add('estado-ganada');
+                    break;
+                case 'Perdida':
+                    etiqueta.classList.add('estado-perdida');
+                    break;
+                default:
+                    etiqueta.classList.add('estado-desconocido');
+            }
+        });
+
+        vista.handler('listaBajas', (bajas) => {
+            const texto = bajas.map((tamanio) => `{${tamanio}}`).join(' ');
+            tablero.actualizarBajasEnemigas(texto);
+        });
+
+        vista.handler('barcosPropios', (barcos) => {
+            barcos.forEach((barco) => tablero.mostrarAguasPropias(barco));
+        });
+
+        vista.handler('disparosRecibidos', (disparos) => {
+            disparos.forEach((disparo) => tablero.mostrarAguasPropias(disparo));
+        });
+
+        vista.handler('disparosRealizados', (disparos) => {
+            disparos.forEach((disparo) => tablero.mostrarAguasEnemigas(disparo));
+        });
+
+        vista.handler('barcosEnemigosRevelados', (barcos) => {
+            barcos.forEach((barco) => tablero.mostrarAguasEnemigas(barco));
+        });
+
+        vista.handler('salaOperaciones', (url) => {
+            window.location.href = url;
+        });
+
+        document.getElementById('volver').addEventListener('click', () => {
+            CommandDispatcher.submit('/librarBatalla/volver', {});
+        });
+
+        CommandDispatcher.startView(vista);
+        new SSECommandDispatcher('/librarBatalla/registrarSSE', CommandDispatcher);
+    </script>
+</body>
+</html>

@@ -43,6 +43,8 @@ public class PresentadorLibrarBatalla implements Observador {
         if (batallaDto != null) {
             batalla = f.buscarBatalla(batallaDto.getLugar());
 
+        } else {
+            throw new BatallaNavalException("No hay una batalla seleccionada, vuelva a la sala de operaciones");
         }
         batalla.agregarObservador(this);
         return Commands.create(inicializar(), lugarCombate(), numeroRonda(), estadoBatalla(), bajas(),
@@ -113,7 +115,7 @@ public class PresentadorLibrarBatalla implements Observador {
     }
 
     private Command bajas() {
-        return new Command("bajasEnemigas", batalla.getBajasEnemigas());
+        return new Command("listaBajas", batalla.getBajasEnemigas());
     }
 
     @Override

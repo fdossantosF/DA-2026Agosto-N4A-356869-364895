@@ -71,6 +71,7 @@
 
     <script type="module">
         import CommandDispatcher from '/CommandDispatcher.js';
+        //Obs Paso 1: el import de SSECommandDispatcher (arriba).
         import SSECommandDispatcher from '/SSECommandDispatcher.js';
 
         const mensajes = document.getElementById('mensajes');
@@ -98,6 +99,9 @@
             onError: (status, texto) => mostrarMensaje(texto || `Error de comunicación (${status}).`),
             onException: (mensaje) => mostrarMensaje(mensaje)
         });
+
+        //Obs Paso 2: después de registerView, la constante con la URL.
+        const URL_SSE = '/salaOperaciones/registrarSSE';
 
         vista.handler('batallasGanadas', (cantidad) => {
             document.getElementById('batallasGanadas').textContent = cantidad;
@@ -191,7 +195,20 @@
         });
 
         CommandDispatcher.startView(vista);
-        new SSECommandDispatcher('/salaOperaciones/registrarSSE', CommandDispatcher);
+        //Obs Paso 3: después de startView (una sola vez), conectar pasándole también la función cerrar.
+        const sseConnection = new SSECommandDispatcher(URL_SSE, CommandDispatcher, cerrar);
+
+        //Obs Paso 4: la función cerrar, que se ejecuta si el servidor cierra la conexión.
+        function cerrar() {
+            mensajes.textContent = 'Se ha cerrado la aplicación en esta ventana ';
+            mensajes.classList.remove('oculto');
+
+            const botonReabrir = document.createElement('button');
+            botonReabrir.type = 'button';
+            botonReabrir.textContent = 'Volver a abrir';
+            botonReabrir.addEventListener('click', () => window.location.reload());
+            mensajes.appendChild(botonReabrir);
+        }
     </script>
 </body>
 </html>
