@@ -1,6 +1,5 @@
 package ort.da.batallaNaval.modelos;
 
-import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public class FabricaTacticas {
 

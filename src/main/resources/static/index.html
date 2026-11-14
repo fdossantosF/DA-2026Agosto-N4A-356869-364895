@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Operaciones</title>
+    <link rel="stylesheet" href="/prepararBatalla.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="lema">
+            <span class="ancla">⚓</span>
+            <span>SUPERVISA. PLANIFICA. COMBATE.</span>
+        </div>
+        <div class="lema-derecha">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+    </header>
+
+    <main class="contenedor sala-contenedor">
+        <section class="tarjeta sala-tarjeta">
+            <h1 class="titulo sala-titulo"><span class="icono-titulo">☸</span> Sala de Operaciones</h1>
+
+            <section class="indicadores" aria-label="Resumen de campaña">
+                <article class="indicador">
+                    <span class="indicador-icono" aria-hidden="true">🏆</span>
+                    <div>
+                        <h2>Batallas ganadas</h2>
+                        <p id="batallasGanadas">0</p>
+                    </div>
+                </article>
+                <article class="indicador">
+                    <span class="indicador-icono" aria-hidden="true">💀</span>
+                    <div>
+                        <h2>Batallas perdidas</h2>
+                        <p id="batallasPerdidas">0</p>
+                    </div>
+                </article>
+                <article class="indicador">
+                    <span class="indicador-icono" aria-hidden="true">📈</span>
+                    <div>
+                        <h2>Éxito de la campaña</h2>
+                        <p><span id="porcentajeExito">0</span>%</p>
+                    </div>
+                </article>
+            </section>
+
+            <div id="mensajes" class="mensajes oculto" role="alert" aria-live="polite"></div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-batallas">
+                    <thead>
+                        <tr>
+                            <th scope="col">Lugar del combate</th>
+                            <th scope="col">Océano (ancho x alto)</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Integridad flota propia</th>
+                            <th scope="col">Integridad flota enemiga</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listadoBatallas"></tbody>
+                </table>
+            </div>
+
+            <div class="acciones">
+                <button type="button" id="nuevaBatalla" class="boton-nueva-batalla">Iniciar nueva batalla ›</button>
+            </div>
+        </section>
+
+        <p class="pie">Grandes mares forjan grandes estrategias.</p>
+    </main>
+
+    <script type="module">
+        import CommandDispatcher from '/CommandDispatcher.js';
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
+
+        const mensajes = document.getElementById('mensajes');
+        const tablaBatallas = document.getElementById('listadoBatallas');
+
+        function mostrarMensaje(mensaje) {
+            mensajes.textContent = mensaje ?? '';
+            mensajes.classList.toggle('oculto', !mensaje);
+        }
+
+        function limpiarMensaje() {
+            mensajes.textContent = '';
+            mensajes.classList.add('oculto');
+        }
+
+        function crearCelda(texto) {
+            const celda = document.createElement('td');
+            celda.textContent = texto;
+            return celda;
+        }
+
+        const vista = CommandDispatcher.registerView('SalaOperaciones', {
+            urlInicio: '/salaOperaciones/vistaConectada',
+            urlCierre: '/salaOperaciones/vistaDesconectada',
+            onError: (status, texto) => mostrarMensaje(texto || `Error de comunicación (${status}).`),
+            onException: (mensaje) => mostrarMensaje(mensaje)
+        });
+
+        vista.handler('batallasGanadas', (cantidad) => {
+            document.getElementById('batallasGanadas').textContent = cantidad;
+        });
+
+        vista.handler('batallasPerdidas', (cantidad) => {
+            document.getElementById('batallasPerdidas').textContent = cantidad;
+        });
+
+        vista.handler('porcentajeExito', (porcentaje) => {
+            document.getElementById('porcentajeExito').textContent = porcentaje;
+        });
+
+        vista.handler('listadoBatallas', (batallas) => {
+            tablaBatallas.replaceChildren();
+
+            if (batallas.length === 0) {
+                const fila = document.createElement('tr');
+                const celda = crearCelda('No hay batallas');
+                celda.colSpan = 6;
+                celda.className = 'sin-batallas';
+                fila.appendChild(celda);
+                tablaBatallas.appendChild(fila);
+                return;
+            }
+
+            batallas.forEach((batalla) => {
+                const fila = document.createElement('tr');
+                fila.append(
+                    crearCelda(batalla.lugar),
+                    crearCelda(`${batalla.ancho} x ${batalla.alto}`)
+                );
+
+                const celdaEstado = document.createElement('td');
+                const etiquetaEstado = document.createElement('span');
+                etiquetaEstado.textContent = batalla.estado;
+                etiquetaEstado.className = 'estado-batalla';
+                switch (batalla.estado) {
+                    case 'En preparación':
+                        etiquetaEstado.classList.add('estado-preparacion');
+                        break;
+                    case 'En combate':
+                        etiquetaEstado.classList.add('estado-combate');
+                        break;
+                    case 'Ganada':
+                        etiquetaEstado.classList.add('estado-ganada');
+                        break;
+                    case 'Perdida':
+                        etiquetaEstado.classList.add('estado-perdida');
+                        break;
+                    default:
+                        etiquetaEstado.classList.add('estado-desconocido');
+                }
+                celdaEstado.appendChild(etiquetaEstado);
+                fila.append(
+                    celdaEstado,
+                    crearCelda(`${batalla.partesSanasPropias}/${batalla.tamanioFlotaPropia}`),
+                    crearCelda(`${batalla.partesSanasEnemigas}/${batalla.tamanioFlotaEnemiga}`)
+                );
+
+                const celdaAccion = document.createElement('td');
+                const botonEntrar = document.createElement('button');
+                botonEntrar.type = 'button';
+                botonEntrar.className = 'boton-entrar';
+                botonEntrar.textContent = 'Entrar';
+                botonEntrar.addEventListener('click', () => {
+                    limpiarMensaje();
+                    CommandDispatcher.submit('/salaOperaciones/entrar', { lugar: batalla.lugar });
+                });
+                celdaAccion.appendChild(botonEntrar);
+                fila.appendChild(celdaAccion);
+                tablaBatallas.appendChild(fila);
+            });
+        });
+
+        vista.handler('prepararBatalla', (url) => {
+            window.location.href = url;
+        });
+
+        vista.handler('desplegarFlota', (url) => {
+            window.location.href = url;
+        });
+
+        vista.handler('entrarJugada', (url) => {
+            window.location.href = url;
+        });
+
+        document.getElementById('nuevaBatalla').addEventListener('click', () => {
+            limpiarMensaje();
+            CommandDispatcher.submit('/salaOperaciones/nuevaBatalla', {});
+        });
+
+        CommandDispatcher.startView(vista);
+        new SSECommandDispatcher('/salaOperaciones/registrarSSE', CommandDispatcher);
+    </script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 package ort.da.batallaNaval.modelos;
 
 import lombok.Getter;
-import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
 public abstract class Tactica {
     @Getter

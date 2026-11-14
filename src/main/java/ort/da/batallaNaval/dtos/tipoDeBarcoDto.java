@@ -16,15 +16,7 @@ public class tipoDeBarcoDto {
         this.nombre = nombre;
         this.tamanio = tamanio;
     }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setTamanio(int tamanio) {
-        this.tamanio = tamanio;
-    }
-
+    
     public static List<tipoDeBarcoDto> listaTiposDeBarcoDtos(List<TipoDeBarco> lista) {
         List<tipoDeBarcoDto> dtos = new ArrayList<>();
         for (TipoDeBarco t : lista) {

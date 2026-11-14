@@ -7,10 +7,6 @@ import java.util.List;
 import lombok.Getter;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 
-/**
- * La flota de la batalla (Batalla 1 — 1 Flota). Modelo conceptual: compuesta
- * por 1..* Barcos.
- */
 public class Flota {
 
     @Getter
@@ -20,20 +16,7 @@ public class Flota {
         barcos.add(barco);
     }
 
-    /**
-     * La flota está hundida cuando todos sus barcos lo están (p. 4, "Fin de la
-     * batalla").
-     */
-    public boolean estaHundida() {
-        for (Barco barco : barcos) {
-            if (!barco.isHundido()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /** "Integridad de la flota": partes sanas / tamaño total (CU01, p. 6). */
+    /*Integridad de la flota: partes sanas / tamaño total */
     public int getPartesSanas() {
         int sanas = 0;
         for (Barco barco : barcos) {
@@ -50,7 +33,7 @@ public class Flota {
         return total;
     }
 
-    /** Barcos que todavía están en la lista de "disponibles" del CU02. */
+    //barcos que todavia estan en la lista de "disponibles" del CU02
     public List<Barco> getBarcosSinPosicionar() {
         List<Barco> resultado = new ArrayList<>();
         for (Barco barco : barcos) {

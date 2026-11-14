@@ -1,7 +1,5 @@
 package ort.da.batallaNaval.presentador;
 
-import java.util.List;
-
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -97,9 +95,6 @@ public class PresentadorSalaOperaciones implements Observador {
 
     }
 
-    private Command mensaje(String mensaje) {
-        return new Command("mensaje", mensaje);
-    }
 
     @Override
     public void actualizar(Observable origen, Object evento) {

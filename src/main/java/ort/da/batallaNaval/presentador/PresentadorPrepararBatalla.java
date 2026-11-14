@@ -1,8 +1,6 @@
 package ort.da.batallaNaval.presentador;
 
-import java.util.ArrayList;
 import java.util.List;
-
 import org.springframework.context.annotation.Scope;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,7 +31,6 @@ public class PresentadorPrepararBatalla {
         return Commands.create(tacticas(), tipoDeBarcos());
     }
 
-    // String lugar, int filas, int columnas, Tactica tactica
     @PostMapping("/prepararNuevaBatalla")
     public Commands prepararNuevaBatalla(@RequestParam String lugar, @RequestParam int filas,
             @RequestParam int columnas, @RequestParam int posTactica,
@@ -44,7 +41,6 @@ public class PresentadorPrepararBatalla {
         session.setAttribute("batalla", new BatallaDto(batalla));
         return Commands.create(irADesplegarFlota());
 
-        // si no se crea la batalla y no se redirecciona a desplegar flota, a donde va?
     }
 
     @PostMapping("/volver")

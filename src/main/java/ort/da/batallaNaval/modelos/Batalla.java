@@ -33,10 +33,6 @@ public class Batalla extends Observable {
         this.estado = new EstadoEnPreparacion(this);
     }
 
-    public void setEstado(EstadoBatalla estado) {
-        this.estado = estado;
-    }
-
     public String getEstado() {
         return this.estado.getNombre();
     }
@@ -77,7 +73,7 @@ public class Batalla extends Observable {
     }
 
     public void validarFlotaPosicionada() throws BatallaNavalException {
-        this.humano.validarFlota();
+        this.humano.validarFlotaPosicionada();
     }
 
     public void agregarBarcos(TipoDeBarco tipo, int cantidad) throws BatallaNavalException {
@@ -87,19 +83,6 @@ public class Batalla extends Observable {
         }
         this.humano.agregarBarcos(tipo, cantidad);
         this.maquina.agregarBarcos(tipo, cantidad);
-        // avisar(Eventos.CAMBIO_ESTADO); // sirve para cu01
-    }
-
-    public Flota getFlotaHumano() {
-        return this.humano.getFlota();
-    }
-
-    public Oceano getOceanoHumano() {
-        return this.humano.getOceano();
-    }
-
-    public Oceano getOceanoMaquina() {
-        return this.maquina.getOceano();
     }
 
     public List<Barco> getFlotaHumanoOrdenada() {

@@ -1,39 +1,18 @@
 package ort.da.batallaNaval.dtos;
 
+import lombok.Getter;
 import ort.da.batallaNaval.modelos.Batalla;
 
 public class BatallaDto {
+    @Getter
     private String lugar;
+    @Getter
     private String estado;
-    //private int numeroDeRonda;
 
     public BatallaDto(Batalla batalla) {
         this.lugar = batalla.getLugar();
         this.estado = batalla.getEstado();
-        //this.numeroDeRonda = batalla.getNumeroDeRonda();
     }
 
-    public String getLugar() {
-        return lugar;
-    }
 
-    public void setLugar(String lugar) {
-        this.lugar = lugar;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    // public int getNumeroDeRonda() {
-    //     return numeroDeRonda;
-    // }
-
-    // public void setNumeroDeRonda(int numeroDeRonda) {
-    //     this.numeroDeRonda = numeroDeRonda;
-    // }
 }

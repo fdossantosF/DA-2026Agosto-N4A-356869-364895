@@ -1,6 +1,5 @@
 package ort.da.batallaNaval.modelos;
 
-import java.util.ArrayList;
 import java.util.List;
 import ort.da.batallaNaval.observador.Observable;
 import ort.da.batallaNaval.observador.Observador;
@@ -46,10 +45,6 @@ public class Fachada extends Observable implements Observador {
 
     public List<TipoDeBarco> getTiposDeBarco() {
         return sb.getTiposDeBarco();
-    }
-
-    public List<TipoTactica> getTacticas() {
-        return sb.getTipoTacticas();
     }
 
     public Batalla crearBatalla(String lugar, int filas, int columnas, TipoTactica tt,

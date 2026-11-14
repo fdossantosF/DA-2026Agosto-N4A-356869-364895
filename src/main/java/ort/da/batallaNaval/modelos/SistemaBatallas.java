@@ -126,10 +126,6 @@ public class SistemaBatallas {
         orientaciones.add(tipo);
     }
 
-    public TipoTactica getPosTipoTactica(int posTactica) {
-        return tipoTacticas.get(posTactica);
-    }
-
     public int getTotalGanadas() {
         int ganadas = 0;
         for (Batalla batalla : batallas) {
