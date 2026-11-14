@@ -16,7 +16,7 @@ public class EstadoEnCombate extends EstadoBatalla {
 
     @Override
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
-        getBatalla().jugarRonda(fila, columna);
+        getBatalla().hacerJugarRonda(fila, columna);
         if (getBatalla().enemigoDerrotado()) {
             getBatalla().cambiarEstado(new EstadoGanada(getBatalla()));
         } else if (getBatalla().humanoDerrotado()) {

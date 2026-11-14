@@ -6,7 +6,7 @@ package ort.da.batallaNaval.modelos;
     y vuelve a Caza.
  Si hay un barco tocado
  que todavía no se hundió, estamos en Ataque; si no, en Caza */
-public  class TacticaCazaYAtaque extends Tactica implements ModoCazaYAtaque {
+public  class TacticaCazaYAtaque extends Tactica {
 
     private ModoCazaYAtaque modo = new ModoCaza();
 

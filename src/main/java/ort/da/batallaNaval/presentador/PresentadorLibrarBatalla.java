@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
-import ort.da.batallaNaval.dtos.BarcosElegidosDto;
 import ort.da.batallaNaval.dtos.BatallaDto;
+import ort.da.batallaNaval.dtos.InicializarDto;
+import ort.da.batallaNaval.dtos.ValorDto;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
 import ort.da.batallaNaval.modelos.Batalla;
 import ort.da.batallaNaval.modelos.Fachada;
@@ -47,17 +47,15 @@ public class PresentadorLibrarBatalla implements Observador {
 
         }
         batalla.agregarObservador(this);
-        return Commands.create(lugarCombate(), oceanoHumano(), oceanoMaquina(), estadoBatalla());
+        return Commands.create(inicializar(), lugarCombate(), numeroRonda(), estadoBatalla(), bajas(),
+                barcosPropios(), disparosRecibidos(), disparosRealizados(), barcosEnemigosRevelados());
     }
 
-    // NO ESTA COMPLETADO!!!!!!!!!!!!!!!!!!!!!!!!!!!
     @PostMapping("/disparar")
-    public void disparar(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal)
+    public Commands disparar(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal)
             throws BatallaNavalException {
         batalla.jugarRonda(coordenadaVertical, coordenadaHorizontal);
-        // Commands c = Commands.create();
-        // agregarDatosBatalla(c); // se repinta todo lo que cambia
-        // return c;
+        return Commands.create(numeroRonda(), bajas(), disparosRecibidos(), disparosRealizados());
     }
 
     @PostMapping("/vistaDesconectada")
@@ -78,6 +76,12 @@ public class PresentadorLibrarBatalla implements Observador {
     }
 
     // COMMANDS
+
+    private Command inicializar() {
+        return new Command("inicializar", new InicializarDto(batalla.getAlto(), batalla.getAncho(),
+                "/librarBatalla/aguasPropias", "/librarBatalla/disparar"));
+    }
+
     private Command irASalaOperaciones() {
         return new Command("salaOperaciones", "index.html");
     }
@@ -90,49 +94,39 @@ public class PresentadorLibrarBatalla implements Observador {
         return new Command("numeroRonda", batalla.getNumeroRonda());
     }
 
-    private Command oceanoHumano() {
-        return new Command("oceanoMaquina", batalla.getOceanoHumano());
-    }
-
-    private Command oceanoMaquina() {
-        return new Command("oceanoMaquina", batalla.getOceanoMaquina());
-    }
-
     private Command estadoBatalla() {
         return new Command("estadoBatalla", batalla.getEstado());
+    }
+
+    private Command barcosPropios() {
+        return new Command("barcosPropios", ValorDto.barcos(batalla.getCeldasConBarcoHumano()));
+    }
+
+    private Command disparosRecibidos() {
+        return new Command("disparosRecibidos", ValorDto.disparos(batalla.getCeldasDisparadasPropias()));
+    }
+
+    private Command disparosRealizados() {
+        return new Command("disparosRealizados", ValorDto.disparos(batalla.getCeldasDisparadasEnemigas()));
+    }
+
+    private Command barcosEnemigosRevelados() {
+        return new Command("barcosEnemigosRevelados", ValorDto.barcos(batalla.getBarcosEnemigosRevelados()));
     }
 
     private Command bajas() {
         return new Command("bajasEnemigas", batalla.getBajasEnemigas());
     }
 
-    private Command mensaje(String mensaje) {
-        return new Command("mensaje", mensaje);
-    }
-
     @Override
     public void actualizar(Observable origen, Object evento) {
         if (evento.equals(Batalla.Eventos.RONDA_JUGADA)) {
-            // devuelve commands con todos los datos de la partida
+            conexionNavegador.enviarJSON(Commands.create(numeroRonda(), bajas(),
+                    disparosRecibidos(), disparosRealizados()));
         }
         if (evento.equals(Batalla.Eventos.CAMBIO_ESTADO)) {
-            conexionNavegador.enviarJSON(mensaje(batalla.getEstado()));
+            conexionNavegador.enviarJSON(Commands.create(estadoBatalla(), barcosEnemigosRevelados()));
         }
     }
 
-    /*
-     * @Override
-     * public void actualizar(Observable origen, Object evento) {
-     * if (evento.equals(Batalla.Eventos.RONDA_JUGADA)) {
-     * Commands c = Commands.create();
-     * agregarDatosBatalla(c); // celdas, ronda y bajas
-     * conexionNavegador.enviarJSON(c);
-     * }
-     * if (evento.equals(Batalla.Eventos.CAMBIO_ESTADO)) {
-     * String nuevoEstado = ((Batalla) origen).getEstado();
-     * conexionNavegador.enviarJSON(Commands.create(estadoBatalla(),
-     * new Command("mensaje", "La batalla cambió a " + nuevoEstado)));
-     * }
-     * }
-     */
 }

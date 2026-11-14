@@ -156,4 +156,16 @@ public class Oceano {
         }
         return resultado;
     }
+
+    public List<Celda> getCeldasDisparadas() {
+        List<Celda> resultado = new ArrayList<>();
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                if (celdas[f][c].fueDisparada()) {
+                    resultado.add(celdas[f][c]);
+                }
+            }
+        }
+        return resultado;
+    }
 }

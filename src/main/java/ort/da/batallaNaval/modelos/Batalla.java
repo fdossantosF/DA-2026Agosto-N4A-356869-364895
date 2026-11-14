@@ -62,7 +62,7 @@ public class Batalla extends Observable {
         Disparo disparoHumano = humano.disparar(maquina, fila, columna);
         Ronda ronda = new Ronda(rondas.size() + 1, disparoHumano);
         rondas.add(ronda);
-        if (!maquina.estaDerrotado()) { 
+        if (!maquina.estaDerrotado()) {
             ronda.registrarDisparoMaquina(maquina.dispararSegunTactica(humano));
         }
         avisar(Eventos.RONDA_JUGADA);// sirve para cu03 Y CU01
@@ -87,7 +87,7 @@ public class Batalla extends Observable {
         }
         this.humano.agregarBarcos(tipo, cantidad);
         this.maquina.agregarBarcos(tipo, cantidad);
-        //avisar(Eventos.CAMBIO_ESTADO); // sirve para cu01
+        // avisar(Eventos.CAMBIO_ESTADO); // sirve para cu01
     }
 
     public Flota getFlotaHumano() {
@@ -106,8 +106,8 @@ public class Batalla extends Observable {
         return this.humano.getFlotaOrdenada();
     }
 
-    public void posicionarBarco(Barco barco, int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
-        this.humano.posicionarBarco(barco, fila, columna, to);
+    public void posicionarBarco(int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
+        this.humano.posicionarBarco(fila, columna, to);
         avisar(Eventos.BARCO_POSICIONADO);
     }
 
@@ -117,10 +117,6 @@ public class Batalla extends Observable {
 
     public void iniciarCombate() throws BatallaNavalException {
         this.estado.iniciarCombate();
-    }
-
-    public String getTipoBarco() throws BatallaNavalException {
-        return this.humano.getTipoBarco();
     }
 
     public List<Celda> getCeldasConBarcoHumano() {
@@ -177,7 +173,18 @@ public class Batalla extends Observable {
         return bajas;
     }
 
-    public List<Celda> getBarcosEnemigosSinDescubrir() {
-        return maquina.getCeldasConBarcoSinDescubrir();
+    public List<Celda> getCeldasDisparadasPropias() {
+        return humano.getCeldasDisparadas();
+    }
+
+    public List<Celda> getCeldasDisparadasEnemigas() {
+        return maquina.getCeldasDisparadas();
+    }
+
+    public List<Celda> getBarcosEnemigosRevelados() {
+        if (esPerdida()) {
+            return maquina.getCeldasConBarcoSinDescubrir();
+        }
+        return new ArrayList<>();
     }
 }

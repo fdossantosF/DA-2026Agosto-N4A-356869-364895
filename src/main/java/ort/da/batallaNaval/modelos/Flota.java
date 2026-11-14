@@ -90,10 +90,4 @@ public class Flota {
         return resultado;
     }
 
-    public String getTipoBarco() throws BatallaNavalException{
-        for(Barco b: this.getBarcosDisponiblesOrdenados()){
-            return b.getNombreBarco();
-        }
-        throw new BatallaNavalException("Batalla preparada");
-    }
 }

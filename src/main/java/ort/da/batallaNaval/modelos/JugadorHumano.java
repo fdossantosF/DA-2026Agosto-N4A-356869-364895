@@ -17,7 +17,7 @@ public class JugadorHumano {
 
     /** Dispara a una celda del océano de la máquina. */
     public Disparo disparar(JugadorMaquina oponente, int fila, int columna) throws BatallaNavalException {
-        Celda celda = oponente.getOceano().getCeldaSiExiste(fila, columna);
+        Celda celda = oponente.getCeldaSiExiste(fila, columna);
         if (celda == null) {
             throw new BatallaNavalException("La celda está fuera del océano");
         }
@@ -49,34 +49,35 @@ public class JugadorHumano {
         return this.flota.getBarcosDisponiblesOrdenados();
     }
 
-    public void posicionarBarco(Barco barco, int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
-        this.oceano.posicionar(barco, fila, columna, to);
-    }
-
-    public String getTipoBarco() throws BatallaNavalException {
-        return this.flota.getTipoBarco();
+    public void posicionarBarco(int fila, int columna, TipoOrientacion to) throws BatallaNavalException {
+        List<Barco> disponibles = flota.getBarcosDisponiblesOrdenados();
+        if (disponibles.isEmpty()) {
+            throw new BatallaNavalException("Todos los barcos ya fueron posicionados");
+        }
+        this.oceano.posicionar(disponibles.get(0), fila, columna, to);
     }
 
     public List<Celda> getCeldasConBarco() {
         return oceano.getCeldasConBarco();
     }
 
-
     public int getPartesSanas() {
         return flota.getPartesSanas();
     }
 
     public int getTamanioFlota() {
-       return flota.getTamanioTotal();
+        return flota.getTamanioTotal();
     }
-
 
     public int getAncho() {
         return oceano.getColumnas();
     }
 
     public int getAlto() {
-       return oceano.getFilas();
+        return oceano.getFilas();
     }
 
+    public List<Celda> getCeldasDisparadas() {
+        return oceano.getCeldasDisparadas();
+    }
 }

@@ -85,4 +85,11 @@ public class JugadorMaquina {
         return oceano.getCeldasConBarcoSinDescubrir();
     }
 
+    public List<Celda> getCeldasDisparadas() {
+        return oceano.getCeldasDisparadas();
+    }
+
+    public Celda getCeldaSiExiste(int fila, int columna) {
+        return oceano.getCeldaSiExiste(fila, columna);
+    }
 }

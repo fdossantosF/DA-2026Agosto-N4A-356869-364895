@@ -1,7 +1,6 @@
 package ort.da.batallaNaval.presentador;
 
 import java.util.List;
-
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,12 +10,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
 import ort.da.batallaNaval.dtos.BarcosElegidosDto;
 import ort.da.batallaNaval.dtos.BatallaDto;
-import ort.da.batallaNaval.dtos.tipoDeBarcoDto;
+import ort.da.batallaNaval.dtos.InicializarDto;
+import ort.da.batallaNaval.dtos.ValorDto;
 import ort.da.batallaNaval.excepciones.BatallaNavalException;
-import ort.da.batallaNaval.modelos.Barco;
 import ort.da.batallaNaval.modelos.Batalla;
 import ort.da.batallaNaval.modelos.Fachada;
 import ort.da.batallaNaval.modelos.TipoOrientacion;
@@ -29,8 +27,8 @@ import ort.da.batallaNaval.observador.Observador;
 public class PresentadorDesplegarFlota implements Observador {
     private Fachada f;
     private Batalla batalla;
-    private List<Barco> barcos;
     private List<TipoOrientacion> orientaciones;
+    private TipoOrientacion orientacion;
     private ConexionNavegador conexionNavegador;
 
     public PresentadorDesplegarFlota(Fachada fachada, ConexionNavegador conexion) {
@@ -52,28 +50,26 @@ public class PresentadorDesplegarFlota implements Observador {
 
         }
         batalla.agregarObservador(this);
-        return Commands.create(lugarCombate(), flotaHumano(), oceanoHumano(), oceanoMaquina(), orientaciones());
+        return Commands.create(inicializar(), lugarCombate(), flotaHumano(), barcosPropios(), orientaciones());
+    }
+
+    @PostMapping("/seleccionarOrientacion")
+    public Commands seleccionarOrientacion(@RequestParam int posOrientacion) {
+        orientacion = orientaciones.get(posOrientacion);
+        return Commands.create(orientacionActual());
     }
 
     @PostMapping("/posicionar")
-    public Commands posicionar(@RequestParam int posBarco, @RequestParam int fila,
-            @RequestParam int columna, @RequestParam int posOrientacion) throws BatallaNavalException {
-        Barco barco = barcos.get(posBarco);
-        TipoOrientacion to = orientaciones.get(posOrientacion);
-        batalla.posicionarBarco(barco, fila, columna, to);
-        return Commands.create(oceanoHumano());
+    public Commands posicionar(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal)
+            throws BatallaNavalException {
+        batalla.posicionarBarco(coordenadaVertical, coordenadaHorizontal, orientacion);
+        return Commands.create(barcosPropios(), flotaHumano());
     }
 
     @PostMapping("/volver")
     public Commands volver() {
         return Commands.create(irASalaOperaciones());
     }
-
-    // @PostMapping("/seleccionarOrientacion")
-    // public Commands seleccionarOrientacion(@RequestParam int posOrientacion) {
-    // //orientacion = f.getOrientaciones().get(posOrientacion);
-    // return Commands.create(leyenda());
-    // }
 
     @PostMapping("/aguasEnemigas")
     public Commands aguasEnemigas() throws BatallaNavalException {
@@ -91,21 +87,22 @@ public class PresentadorDesplegarFlota implements Observador {
         f.quitarObservador(this);
     }
 
+    // COMMANDS
+    private Command inicializar() {
+        return new Command("inicializar", new InicializarDto(batalla.getAlto(), batalla.getAncho(),
+                "/desplegarFlota/posicionar", "/desplegarFlota/aguasEnemigas"));
+    }
+
     private Command lugarCombate() {
-        return new Command("tituloBusqueda", "Lugar de combate " + batalla.getLugar());
+        return new Command("tituloBusqueda", batalla.getLugar());
     }
 
     private Command flotaHumano() {
-        barcos = batalla.getFlotaHumanoOrdenada();
-        return new Command("flotaHumano", BarcosElegidosDto.listaBarcosDtos(barcos));
+        return new Command("flotaHumano", BarcosElegidosDto.listaBarcosDtos(batalla.getFlotaHumanoOrdenada()));
     }
 
-    private Command oceanoHumano() {
-        return new Command("oceanoMaquina", batalla.getOceanoHumano());
-    }
-
-    private Command oceanoMaquina() {
-        return new Command("oceanoMaquina", batalla.getOceanoMaquina());
+    private Command barcosPropios() {
+        return new Command("barcosPropios", ValorDto.barcos(batalla.getCeldasConBarcoHumano()));
     }
 
     private Command orientaciones() {
@@ -122,23 +119,19 @@ public class PresentadorDesplegarFlota implements Observador {
         return new Command("salaOperaciones", "index.html");
     }
 
+    private Command orientacionActual() {
+        return new Command("orientacionActual", orientacion);
+    }
+
     @Override
     public void actualizar(Observable origen, Object evento) {
         if (evento.equals(Batalla.Eventos.BARCO_POSICIONADO)) {
-            conexionNavegador.enviarJSON(Commands.create(oceanoHumano(), flotaHumano()));
+            conexionNavegador.enviarJSON(Commands.create(barcosPropios(), flotaHumano()));
         }
         if (evento.equals(Batalla.Eventos.CAMBIO_ESTADO)) {
-        conexionNavegador.enviarJSON(Commands.create(irALibrarBatalla()));
-    }
+            conexionNavegador.enviarJSON(Commands.create(irALibrarBatalla()));
+        }
     }
 
-    // private Command leyenda() {
-    // List<Barco> disponibles = batalla.getFlotaHumanoOrdenada();
-    // if (disponibles.isEmpty()) {
-    // return new Command("leyenda", "Batalla preparada");
-    // }
-    // //return new Command("leyenda", "Posicione su " + batalla.getTipoBarco() + "
-    // en forma " /*orientacion.getTipo().toLowerCase()*/);
-    // }
 
 }

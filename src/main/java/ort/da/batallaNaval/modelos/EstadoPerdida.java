@@ -16,7 +16,7 @@ public class EstadoPerdida extends EstadoBatalla {
 
     @Override
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
-        throw new BatallaNavalException("La batalla todavía no comenzó.");
+        throw new BatallaNavalException("La batalla ya terminó.");
 
     }
 
