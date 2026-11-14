@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
 * {
     box-sizing: border-box;
 }
@@ -1351,6 +1353,54 @@ body:has(#continuar) .boton-continuar {
     background: #f8f7f3;
     color: #24364a;
     font-family: Georgia, "Times New Roman", serif;
+}
+
+.librar-tarjeta > .titulo {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.librar-tarjeta > .titulo #lugarBatalla::before {
+    margin: 0 10px 0 4px;
+    content: "⛰️";
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+    font-size: 0.78em;
+    vertical-align: 0.08em;
+}
+
+.librar-tarjeta .indicador-batalla {
+    align-items: center;
+    gap: 12px;
+}
+
+.librar-tarjeta .indicador-batalla::before {
+    flex: 0 0 auto;
+    color: #14243b;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+    font-size: 1.65rem;
+}
+
+.librar-tarjeta .indicador-batalla:first-child::before {
+    content: "⚔️";
+}
+
+.librar-tarjeta .indicador-batalla:last-child::before {
+    content: "🎯";
+}
+
+.librar-tarjeta .indicador-batalla h2 {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-size: 0.98rem;
+}
+
+.librar-tarjeta .indicador-batalla p {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+}
+
+.librar-tarjeta .estado-partida {
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 @media (max-width: 900px) {
