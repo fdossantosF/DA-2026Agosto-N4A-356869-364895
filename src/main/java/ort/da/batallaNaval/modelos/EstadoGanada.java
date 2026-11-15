@@ -11,12 +11,12 @@ public class EstadoGanada extends EstadoBatalla {
 
     @Override
     public void iniciarCombate() throws BatallaNavalException {
-        throw new BatallaNavalException("La batalla aún no comenzó.");
+        throw new BatallaNavalException("La batalla ya terminó.");
     }
 
     @Override
     public void jugarRonda(int fila, int columna) throws BatallaNavalException {
-        throw new BatallaNavalException("La batalla ya comenzó.");
+        throw new BatallaNavalException("La batalla ya terminó.");
 
     }
 

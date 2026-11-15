@@ -11,7 +11,7 @@ public class EstadoPerdida extends EstadoBatalla {
 
     @Override
     public void iniciarCombate() throws BatallaNavalException {
-        throw new BatallaNavalException("La batalla ya comenzó.");
+        throw new BatallaNavalException("La batalla ya terminó.");
     }
 
     @Override

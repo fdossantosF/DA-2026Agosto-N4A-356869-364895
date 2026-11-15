@@ -127,7 +127,7 @@ public class Batalla extends Observable {
     }
 
     public int getTamanioFlotaEnemiga() {
-        return humano.getTamanioFlota();
+        return maquina.getTamanioFlota();
     }
 
     public int getAncho() {
