@@ -142,7 +142,10 @@ public class Batalla extends Observable {
         return estado.estaEnPreparacion();
     }
 
-    public int getNumeroRonda() {
+      public int getNumeroRonda() {
+        if (esGanada() || esPerdida()) {
+            return this.rondas.size();
+        }
         return this.rondas.size() + 1;
     }
 

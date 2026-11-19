@@ -22,7 +22,7 @@ public class Barco implements Comparable<Barco> {
         return tipo.getTamanio();
     }
 
-    public String getNombreBarco(){
+    public String getNombreBarco() {
         return this.tipo.getNombre();
     }
 
@@ -30,15 +30,15 @@ public class Barco implements Comparable<Barco> {
         return !celdas.isEmpty();
     }
 
-    /*el barco conoce sus celdas, entonces sabe cuantas partes siguen sanas.*/
+    /* el barco conoce sus celdas, entonces sabe cuantas partes siguen sanas. */
     public int getPartesSanas() {
-        int sanas = 0;
+        int impactadas = 0;
         for (Celda celda : celdas) {
-            if (!celda.fueDisparada()) {
-                sanas++;
+            if (celda.fueDisparada()) {
+                impactadas++;
             }
         }
-        return sanas;
+        return getTamanio() - impactadas;
     }
 
     public void recibirDisparo() {
@@ -55,7 +55,6 @@ public class Barco implements Comparable<Barco> {
         celdas.add(celda);
         celda.setBarco(this);
     }
-
 
     @Override
     public int compareTo(Barco otro) {
