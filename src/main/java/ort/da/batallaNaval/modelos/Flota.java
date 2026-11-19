@@ -16,7 +16,7 @@ public class Flota {
         barcos.add(barco);
     }
 
-    /*Integridad de la flota: partes sanas / tamaño total */
+    //Integridad de la flota: partes sanas / tamaño total 
     public int getPartesSanas() {
         int sanas = 0;
         for (Barco barco : barcos) {

@@ -7,10 +7,6 @@ public class Ronda {
     private int numero;
     @Getter
     private Disparo disparoHumano;
-    /**
-     * Puede quedar null: si el humano gana con su disparo, la máquina no llega a
-     * disparar.
-     */
     @Getter
     private Disparo disparoMaquina;
 

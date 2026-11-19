@@ -3,11 +3,7 @@ package ort.da.batallaNaval.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Empieza en una celda central y avanza en espiral expansiva, como si el océano
- * fuese cuadrado (p. 5). Las posiciones de la espiral que caen fuera del océano
- * o ya fueron disparadas se saltean.
- */
+/*Empieza en una celda central y avanza en espiral expansiva, como si el océano fuese cuadrado */
 public class TacticaEspiral extends Tactica {
 
     public TacticaEspiral() {
@@ -25,7 +21,7 @@ public class TacticaEspiral extends Tactica {
         return null;
     }
 
-    /** Todas las celdas del océano en orden de espiral, empezando por el centro. */
+    /* Todas las celdas del océano en orden de espiral, empezando por el centro. */
     private List<Celda> recorridoEnEspiral(Oceano oceano) {
         List<Celda> recorrido = new ArrayList<>();
 
@@ -53,7 +49,7 @@ public class TacticaEspiral extends Tactica {
         return recorrido;
     }
 
-    /** Si el océano no es cuadrado, parte de la espiral cae afuera: esas posiciones se ignoran. */
+    /*Si el océano no es cuadrado, parte de la espiral cae afuera: esas posiciones se ignoran. */
     private void agregarSiExiste(List<Celda> recorrido, Oceano oceano, int fila, int columna) {
         Celda celda = oceano.getCeldaSiExiste(fila, columna);
         if (celda != null) {

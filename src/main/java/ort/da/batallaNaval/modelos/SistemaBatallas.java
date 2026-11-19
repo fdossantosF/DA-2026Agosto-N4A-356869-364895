@@ -62,12 +62,6 @@ public class SistemaBatallas {
         }
     }
 
-    /*
-     * texto aleatorio de 6 caracteres alfabéticos en mayúsculas".
-     * - java.util.Random tiene nextInt(26), que da un número de 0 a 25.
-     * - (char) ('A' + numero) convierte ese número en una letra de la A a la Z.
-     * - Ir concatenando las letras en un String y devolverlo.
-     */
     private String generarLugarAleatorio() {
         Random r = new Random();
         String lugar = "";
@@ -91,11 +85,7 @@ public class SistemaBatallas {
         batallas.add(batalla);
     }
 
-    /**
-     * cantidades.get(i) es la cantidad del tipo tiposDeBarco.get(i): la vista
-     * muestra
-     * los tipos en el mismo orden en que los devuelve getTiposDeBarco().
-     */
+    /* cantidades.get(i) es la cantidad del tipo tiposDeBarco.get(i): la vista muestra los tipos en el mismo orden en que los devuelve getTiposDeBarco().*/
     public Batalla crearBatalla(String lugar, Integer filas, Integer columnas, TipoTactica tt,
             List<Integer> cantidades) throws BatallaNavalException {
         if (filas == null || columnas == null) {

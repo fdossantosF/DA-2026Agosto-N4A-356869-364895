@@ -27,10 +27,6 @@ public class Celda {
         return disparo != null;
     }
 
-    /**
-     * Experto: la celda es la que sabe si ya recibió un disparo, así que es ella
-     * la que hace cumplir "no se puede disparar dos veces a la misma celda" (p. 4).
-     */
     public void recibirDisparo(Disparo disparo) throws BatallaNavalException {
         if (fueDisparada()) {
             throw new BatallaNavalException("Esa celda ya fue disparada");

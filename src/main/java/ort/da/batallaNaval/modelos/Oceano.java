@@ -55,7 +55,6 @@ public class Oceano {
         return filas * columnas;
     }
 
-    /* Celdas a las que todavía se puede disparar -> tacticas */
     public List<Celda> getCeldasNoDisparadas() {
         List<Celda> resultado = new ArrayList<>();
         for (int f = 0; f < filas; f++) {

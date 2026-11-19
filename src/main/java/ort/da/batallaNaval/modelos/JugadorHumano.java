@@ -15,7 +15,6 @@ public class JugadorHumano {
         this.oceano = new Oceano(filas, columnas);
     }
 
-    /** Dispara a una celda del océano de la máquina. */
     public Disparo disparar(JugadorMaquina oponente, int fila, int columna) throws BatallaNavalException {
         Celda celda = oponente.getCeldaSiExiste(fila, columna);
         if (celda == null) {

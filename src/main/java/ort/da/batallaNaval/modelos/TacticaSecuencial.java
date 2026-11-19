@@ -1,8 +1,5 @@
 package ort.da.batallaNaval.modelos;
-/**
- * Recorre el océano de izquierda a derecha y de abajo hacia arriba,
- * sin saltear celdas (p. 5). Queda implementada como ejemplo para las otras dos.
- */
+/*Recorre el océano de izquierda a derecha y de abajo hacia arriba, sin saltear celdas */
 public class TacticaSecuencial extends Tactica {
 
     public TacticaSecuencial() {

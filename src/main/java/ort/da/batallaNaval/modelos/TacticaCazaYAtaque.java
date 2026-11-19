@@ -4,8 +4,7 @@ package ort.da.batallaNaval.modelos;
 /*  - Caza: dispara a celdas aleatorias hasta lograr un impacto.
     - Ataque: dispara a las celdas adyacentes al impacto hasta hundir el barco,
     y vuelve a Caza.
- Si hay un barco tocado
- que todavía no se hundió, estamos en Ataque; si no, en Caza */
+ Si hay un barco tocado que todavía no se hundió, estamos en Ataque; si no, en Caza */
 public  class TacticaCazaYAtaque extends Tactica {
 
     private ModoCazaYAtaque modo = new ModoCaza();
